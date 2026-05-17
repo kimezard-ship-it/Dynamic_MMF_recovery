@@ -1,0 +1,385 @@
+AI code guidance for this MMF dataset project
+=============================================
+
+Purpose
+-------
+This file is for an AI coding assistant that needs to write new code around
+the MMF dataset generator. It explains what files to read first, how to read
+the generated HDF5 data safely, and which files should not be loaded fully.
+
+
+Recommended reading order
+-------------------------
+1. Read the project intent files:
+
+   - Prompt.txt
+   - 数据集.txt
+   - 数据集生成方案_含加速.txt
+
+   These files define the physics model, the intended dataset scale, the
+   training task, and the acceleration assumptions.
+
+2. Read the main generator notebook:
+
+   - data_maker.ipynb
+   - fast_tm.py
+
+   Focus on these sections:
+
+   - Environment setup:
+     This is the first code cell. It locates an existing pyMMF directory in the
+     current folder or parent folder. If pyMMF is not found, it looks for
+     pyMMF.zip or another *pyMMF*.zip archive in the same folder as the
+     notebook, extracts it there, and then adds the resolved pyMMF repository
+     path to sys.path.
+
+   - Switches and CONFIGS:
+     Understand RUN_MODE, WRITE_SPECKLES, USE_GPU_FOR_SPECKLES,
+     USE_FAST_TM, FAST_TM_METHOD, USE_COMPRESSION, OVERWRITE, and the
+     smoke/tiny/full configs.
+
+   - Function definitions:
+     Read make_profile, solve_modes, make_binary_phase_probes,
+     embed_probe_on_physical_grid, make_kappas_and_splits,
+     curvature_from_kappa, create_h5, compute_speckles.
+
+   - HDF5 writing loop:
+     This loop defines exactly how Tm and speckle arrays are generated and
+     stored.
+
+   - Fast Tm path:
+     The main notebook imports fast_tm.py from the same folder as the notebook
+     first. If needed, speed_bn/ is also added to sys.path. Do not hard-code a
+     local absolute path for fast_tm.py.
+
+   - Optional visualization cell:
+     Use it as a lightweight example of how to read and plot the generated
+     HDF5 data.
+
+3. Read the human explanation:
+
+   - explain/data_maker_explain.tex
+
+   This gives a compact mathematical and structural explanation of the
+   notebook and output format.
+
+4. If behavior of pyMMF itself is unclear, inspect these existing examples:
+
+   - ../stimulation/mode_sweep.py
+   - ../stimulation/bend/bend_single_curvature_tm.py
+
+   These show working examples of mode solving, M construction, Tm generation,
+   and bend curvature usage.
+
+5. If pyMMF API details are needed, inspect source files:
+
+   - ../pyMMF/pyMMF/index_profile.py
+   - ../pyMMF/pyMMF/core.py
+   - ../pyMMF/pyMMF/modes.py
+
+   Do not modify pyMMF source unless the user explicitly asks for that.
+
+
+Files to avoid loading fully
+----------------------------
+Generated HDF5 files can be very large. Do not read them fully into memory.
+
+The pyMMF source archive may also be present:
+
+   - pyMMF.zip
+
+This archive is only for environment setup. Do not treat it as data. The
+notebook will extract it automatically if a usable pyMMF directory is not
+already found.
+
+The fast Tm helper should be present in the notebook folder:
+
+   - fast_tm.py
+
+It provides cached and accelerated Tm construction. The main notebook controls
+it using:
+
+   USE_FAST_TM = True
+   FAST_TM_METHOD = "eigh"  # or "expm"
+
+Set USE_FAST_TM=False to fall back to original pyMMF getPropagationMatrix.
+
+Expected generated files:
+
+   - mmf_dataset_smoke/mmf_dataset_smoke.h5
+   - mmf_dataset_tiny/mmf_dataset_tiny.h5
+   - mmf_dataset/mmf_dataset.h5
+
+The full dataset can be around 150 GB. Never do this:
+
+   h5["speckle_train"][:]
+   h5["speckle_holdout"][:]
+   h5["Tm"][:]
+
+Instead, read small slices:
+
+   h5["Tm"][state_idx]
+   h5["speckle_train"][state_idx, probe_idx]
+   h5["speckle_holdout"][state_idx, probe_idx]
+   h5["kappas"][:100]
+
+For training code, implement a lazy Dataset class that opens the HDF5 file and
+reads only the required state/probe slice per __getitem__ call.
+
+
+HDF5 structure
+--------------
+The generator writes these datasets:
+
+RUN_MODE conventions:
+
+   smoke
+     Reduced grid and reduced mode count for local validation.
+
+   mini_full_shape
+     Full 128x128 physical grid and 512 modes, but only a few states/probes.
+
+   tiny
+     Full 128x128 physical grid, 512 modes, 2000 states, and the same probe
+     counts as full. Output path:
+       mmf_dataset_tiny/mmf_dataset_tiny.h5
+
+   full
+     Full 128x128 physical grid, 512 modes, 25000 states. Output path:
+       mmf_dataset/mmf_dataset.h5
+
+   M
+     Shape in full mode: (16384, 512)
+     dtype: complex64
+     Meaning: spatial mode matrix. 16384 = 128 * 128.
+
+   A_in
+     Shape in full mode: (512, 2048)
+     dtype: complex64
+     Meaning: all probe inputs projected into modal space.
+
+   probe_bits
+     Shape in full mode: (2048, 32, 32)
+     dtype: uint8
+     Meaning: original binary phase patterns. Values are 0 or 1.
+
+   probe_fields_32
+     Shape in full mode: (2048, 32, 32)
+     dtype: complex64
+     Meaning: complex binary phase fields on the network input grid.
+
+   kappas
+     Shape in full mode: (25000,)
+     dtype: float32
+     Meaning: bend curvature values in m^-1.
+
+   split_labels
+     Shape in full mode: (25000,)
+     dtype: bytes/string
+     Meaning: state split labels: train, val, test.
+
+   Tm
+     Shape in full mode: (25000, 512, 512)
+     dtype: complex64
+     Meaning: modal transmission matrix for each fiber state.
+
+   speckle_train
+     Shape in full mode: (25000, 1920, 32, 32)
+     dtype: float16
+     Meaning: output speckle intensities for train probe inputs.
+
+   speckle_holdout
+     Shape in full mode: (25000, 128, 32, 32)
+     dtype: float16
+     Meaning: output speckle intensities for holdout probe inputs.
+
+If WRITE_SPECKLES=False, speckle_train and speckle_holdout will not exist.
+Always check for their presence before reading them.
+
+
+Safe HDF5 reading pattern
+-------------------------
+Use h5py and slice lazily:
+
+   import h5py
+
+   path = "mmf_dataset/mmf_dataset.h5"
+   with h5py.File(path, "r") as h5:
+       print(list(h5.keys()))
+       tm0 = h5["Tm"][0]
+       kappa0 = float(h5["kappas"][0])
+       if "speckle_train" in h5:
+           y = h5["speckle_train"][0, 0]
+
+For PyTorch training, avoid opening and closing the file in every sample if
+possible. Open lazily per worker:
+
+   class MMFDataset(torch.utils.data.Dataset):
+       def __init__(self, path, indices):
+           self.path = path
+           self.indices = indices
+           self.h5 = None
+
+       def _file(self):
+           if self.h5 is None:
+               self.h5 = h5py.File(self.path, "r")
+           return self.h5
+
+       def __getitem__(self, i):
+           h5 = self._file()
+           state_idx, probe_idx = self.indices[i]
+           speckle = h5["speckle_train"][state_idx, probe_idx]
+           tm = h5["Tm"][state_idx]
+           return speckle, tm
+
+       def __len__(self):
+           return len(self.indices)
+
+If using multiple DataLoader workers, each worker should open its own HDF5 file
+handle. Do not share one h5py.File handle across processes.
+
+
+Complex-valued data conventions
+-------------------------------
+M, A_in, probe_fields_32, and Tm are complex arrays.
+
+For neural networks, common representations are:
+
+   - real/imag channels:
+     complex64 array (H, W) -> float32 array (2, H, W)
+
+   - amplitude/phase channels:
+     abs(z), angle(z)
+
+   - Tm as two channels:
+     Tm.real and Tm.imag, shape (2, 512, 512)
+
+Do not silently discard phase unless the task explicitly uses only intensity.
+The speckle arrays are already real intensity/amplitude-like outputs stored as
+float16.
+
+
+Probe split convention
+----------------------
+All fiber states share the same probe inputs.
+
+In full mode:
+
+   - first 1920 probes are train probes
+   - last 128 probes are holdout probes
+
+The generated HDF5 file stores them separately:
+
+   - speckle_train: train probe outputs
+   - speckle_holdout: holdout probe outputs
+
+Use holdout probes to test whether a model learned Tm-like behavior rather
+than memorizing a fixed training probe mapping.
+
+
+State split convention
+----------------------
+State splits are stored in split_labels. They are assigned by stratifying over
+kappa bins.
+
+When building a state-level dataset, filter by split_labels:
+
+   labels = h5["split_labels"][:].astype(str)
+   train_states = np.where(labels == "train")[0]
+   val_states = np.where(labels == "val")[0]
+   test_states = np.where(labels == "test")[0]
+
+Use train states for training, val states for model selection, and test states
+only for final evaluation.
+
+
+When writing new code
+---------------------
+Follow these rules:
+
+1. Keep smoke mode support.
+   Any new script should work with mmf_dataset_smoke first.
+
+2. Do not hard-code full shapes unless necessary.
+   Read shapes from the HDF5 file:
+
+      n_states = h5["Tm"].shape[0]
+      n_modes = h5["Tm"].shape[1]
+      camera_grid = h5["speckle_train"].shape[-1]
+
+3. Always handle missing speckle datasets.
+   The generator may be run with WRITE_SPECKLES=False.
+
+4. Avoid full-array reads.
+   Use slicing, batching, or chunked iteration.
+
+5. Keep units explicit.
+   pyMMF lengths are typically in micrometers. The dataset stores kappas in
+   m^-1.
+
+6. Preserve the modal-space convention.
+   A_in has shape (n_modes, n_probes), so forward propagation is:
+
+      field = M @ (Tm @ A_in)
+
+7. Use float32 for network inputs after loading float16 speckles if numerical
+   stability is needed.
+
+8. Do not edit pyMMF internals unless explicitly requested.
+   Prefer wrapper functions or new training/data-loading scripts.
+
+
+Useful validation checks
+------------------------
+After writing new data-loading or training code, check:
+
+   - M.shape[1] == Tm.shape[1] == Tm.shape[2]
+   - A_in.shape[0] == Tm.shape[1]
+   - speckle_train.shape[0] == Tm.shape[0]
+   - kappas.shape[0] == Tm.shape[0]
+   - no full HDF5 dataset is loaded accidentally
+   - smoke dataset runs end-to-end before full dataset code is used
+
+
+Minimal inspection snippet
+--------------------------
+Use this to inspect any generated file:
+
+   import h5py
+
+   path = "mmf_dataset_smoke/mmf_dataset_smoke.h5"
+   with h5py.File(path, "r") as h5:
+       for key in h5.keys():
+           print(key, h5[key].shape, h5[key].dtype)
+       print("attrs:", dict(h5.attrs))
+
+
+Common mistakes to avoid
+------------------------
+1. Loading speckle_train or Tm fully from the full dataset.
+2. Treating complex Tm as real without separating channels.
+3. Mixing train and holdout probe outputs.
+4. Ignoring split_labels and randomly splitting states again.
+5. Forgetting that smoke mode uses reduced physical dimensions and mode count.
+6. Assuming CUDA is always available.
+7. Assuming speckle datasets exist when WRITE_SPECKLES=False.
+8. Changing data generation parameters without recording them in HDF5 attrs.
+
+
+Environment dependencies
+------------------------
+The main notebook checks these packages explicitly at startup:
+
+   numpy
+   scipy
+   h5py
+   numba
+   tqdm
+   matplotlib
+
+Install the required CPU-side dependencies with:
+
+   pip install numpy scipy h5py numba tqdm matplotlib
+
+PyTorch is optional for GPU speckle acceleration. If torch/CUDA is unavailable,
+the generator falls back to NumPy for speckle computation.

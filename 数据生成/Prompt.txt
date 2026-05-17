@@ -1,0 +1,75 @@
+pyMMF 是一个用于多模光纤 MMF 标量模式模拟的 Python 工具包。它可以根据光纤折射率分布、波长、芯径/NA 等参数，自动求解传播模式、传播常数 beta、模式矩阵 M，并生成模式空间传播矩阵 Tm。也支持用 curvature 参数模拟弯折引起的模式耦合。
+
+核心物理模型：
+输入光场 e_in 在空间采样网格上表示为一维向量。
+模式矩阵 M 的每一列是一个 MMF 模式在空间网格上的场分布。
+模式空间传播矩阵 Tm 描述各模式沿光纤长度传播及耦合。
+前向传播可写为：
+
+    e_out = M @ Tm @ M.conj().T @ e_in
+
+但在数值计算中，M 的列不一定严格正交，推荐更稳写法：
+
+    e_out = M @ (Tm @ (np.linalg.pinv(M) @ e_in))
+
+常用流程：
+
+1. 导入 pyMMF
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path("pyMMF").resolve()))
+    import pyMMF
+
+2. 定义光纤折射率分布
+    profile = pyMMF.IndexProfile(npoints=npoints, areaSize=area_size_um)
+    profile.initParabolicGRIN(n1=n1, a=fiber_radius_um, NA=NA)
+    # 或阶跃光纤：
+    # profile.initStepIndex(n1=n1, a=fiber_radius_um, NA=NA)
+
+3. 初始化模式求解器
+    solver = pyMMF.propagationModeSolver()
+    solver.setIndexProfile(profile)
+    solver.setWL(wl_um)
+
+4. 求模式
+    modes = solver.solve(
+        solver="radial",
+        options={"degenerate_mode": "sin"}
+    )
+    modes.sort()
+
+5. 得到模式矩阵 M
+    M = modes.getModeMatrix(npola=1)
+
+6. 得到模式空间传播矩阵 Tm
+    fiber_length_um = fiber_length_m * 1e6
+    Tm = modes.getPropagationMatrix(
+        distance=fiber_length_um,
+        npola=1,
+        curvature=None
+    )
+
+7. 弯折模拟
+    curvature=None 表示直光纤。
+    curvature=[radius_um, None] 表示 x 方向弯折。
+    curvature=[None, radius_um] 表示 y 方向弯折。
+    radius_um 是弯曲半径，单位为微米。
+
+    Tm_bend = modes.getPropagationMatrix(
+        distance=fiber_length_um,
+        npola=1,
+        curvature=[bend_radius_m * 1e6, None]
+    )
+
+关键文件：
+- pyMMF/pyMMF/index_profile.py：定义折射率分布 IndexProfile
+- pyMMF/pyMMF/core.py：模式求解器 propagationModeSolver
+- pyMMF/pyMMF/modes.py：Modes 类，提供 getModeMatrix、getPropagationMatrix、getCurvedModes
+- pyMMF/pyMMF/TM.py：TransmissionMatrix 辅助类
+- stimulation/mode_sweep.py：已有完整前向传播示例
+- stimulation/bend/bend_single_curvature_tm.py：已有弯折 Tm 示例
+
+重要单位：
+- 长度、半径、波长在 pyMMF 内通常使用微米 um。
+- 如果光纤长度或弯曲半径用米，需要乘以 1e6 转成微米。
+

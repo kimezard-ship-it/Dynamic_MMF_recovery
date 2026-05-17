@@ -1,0 +1,416 @@
+﻿\documentclass[UTF8]{ctexart}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\title{Primary Objective: 从 Probe 散斑预测 MMF 状态相关传输矩阵}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{问题定义}
+本阶段研究 primary objective：从当前多模光纤（MMF）状态下的固定 probe 输出散斑中，预测该状态对应的模式空间传输矩阵。对第 $s$ 个光纤状态，目标为
+\begin{equation}
+    \widehat{\bm{T}}_s = F_{\theta}\!\left(\bm{Y}^{s}_{\mathrm{probe}}\right),
+\end{equation}
+其中 $\bm{T}_s\in\mathbb{C}^{512\times512}$ 是状态相关传输矩阵，$\bm{Y}^{s}_{\mathrm{probe}}$ 是固定 probe 输入经过该状态 MMF 后得到的输出散斑幅度或强度。
+
+本阶段不训练输入恢复网络。输入恢复属于 downstream validation，用于验证预测出的 $\widehat{\bm{T}}_s$ 是否可用于后续相位丢失条件下的输入恢复。
+
+\section{物理前向模型}
+固定模式矩阵为
+\begin{equation}
+    \bm{M}\in\mathbb{C}^{N_p\times N_m},\qquad N_m=512 .
+\end{equation}
+固定 probe 输入集合为
+\begin{equation}
+    \bm{A}_{\mathrm{probe}}
+    = [\bm{a}_1,\bm{a}_2,\ldots,\bm{a}_K]
+    \in\mathbb{C}^{N_m\times K} .
+\end{equation}
+对状态 $s$，probe 输出复场为
+\begin{equation}
+    \bm{E}^{s}_{\mathrm{probe}}
+    = \bm{M}\bm{T}_s\bm{A}_{\mathrm{probe}} .
+\end{equation}
+实际输入网络的是幅度或强度：
+\begin{equation}
+    \bm{Y}^{s}_{\mathrm{probe}} = |\bm{E}^{s}_{\mathrm{probe}}|,
+    \qquad
+    \bm{I}^{s}_{\mathrm{probe}} = |\bm{E}^{s}_{\mathrm{probe}}|^2 .
+\end{equation}
+训练实现中必须统一使用幅度或强度，并在变量命名中明确区分。第一版建议统一使用幅度 $\bm{Y}=|\bm{E}|$；若数据已保存为强度，也可以保持强度，但 forward loss 必须使用同一种定义。
+
+\section{数据协议}
+\subsection{样本定义}
+每个样本对应一个光纤状态 $s$：
+\begin{equation}
+    \bm{X}_s = \bm{Y}^{s}_{\mathrm{probe,train}}
+    \in\mathbb{R}^{K_{\mathrm{tr}}\times32\times32},
+    \qquad
+    \bm{T}_s\in\mathbb{C}^{512\times512} .
+\end{equation}
+网络输出用两个实数通道表示：
+\begin{equation}
+    F_{\theta}(\bm{X}_s)
+    = [\operatorname{Re}(\widehat{\bm{T}}_s),
+       \operatorname{Im}(\widehat{\bm{T}}_s)]
+    \in\mathbb{R}^{2\times512\times512} .
+\end{equation}
+第一版不建议直接输出 amplitude/phase，因为 phase wrapping 会引入额外不连续性。
+
+\subsection{HDF5 字段}
+推荐数据字段如下。
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+字段 & 形状 & 用途 \\
+\midrule
+$\mathrm{Tm}$ & $(N_s,512,512)$ complex64 & 真实传输矩阵 $\bm{T}_s$ \\
+$\mathrm{speckle\_train}$ & $(N_s,K_{\mathrm{tr}},32,32)$ float16/float32 & 网络输入 probe 散斑 \\
+$\mathrm{speckle\_holdout}$ & $(N_s,K_{\mathrm{ho}},32,32)$ float16/float32 & forward 泛化验证 \\
+$\mathrm{A\_train}$ & $(512,K_{\mathrm{tr}})$ complex64 & 训练 probe 模式系数 \\
+$\mathrm{A\_holdout}$ & $(512,K_{\mathrm{ho}})$ complex64 & held-out probe 模式系数 \\
+$\mathrm{M}$ & $(N_p,512)$ complex64 & 固定模式矩阵 \\
+$\mathrm{kappas}$ & $(N_s,)$ float32 & 状态参数，仅用于分析和划分 \\
+$\mathrm{split}$ & $(N_s,)$ string/int & train/val/test 状态划分 \\
+\bottomrule
+\end{tabular}
+\caption{Primary objective 推荐数据字段。}
+\end{table}
+
+\subsection{状态级划分}
+数据划分必须按光纤状态 $s$ 划分，而不是在同一状态内部随机切 probe：
+\begin{equation}
+    \mathcal{S}=\mathcal{S}_{\mathrm{train}}
+    \cup\mathcal{S}_{\mathrm{val}}
+    \cup\mathcal{S}_{\mathrm{test}},
+    \qquad
+    \mathcal{S}_{i}\cap\mathcal{S}_{j}=\varnothing .
+\end{equation}
+validation/test 状态的 $\bm{T}_s$ 和 probe 散斑都不能在训练中出现。
+
+\subsection{归一化}
+对每张散斑图，建议先使用 mean normalization：
+\begin{equation}
+    \widetilde{\bm{Y}}_{k}
+    = \frac{\bm{Y}_{k}}{\operatorname{mean}(\bm{Y}_{k})+\epsilon} .
+\end{equation}
+若动态范围过大，可比较对数压缩：
+\begin{equation}
+    \widetilde{\bm{Y}}_{k}
+    = \log\left(1+\alpha\bm{Y}_{k}\right) .
+\end{equation}
+对 $\bm{T}_s$，第一版建议保持真实尺度；若训练不稳定，再用训练集全局标准差 $\sigma_T$ 统一缩放：
+\begin{equation}
+    \widetilde{\bm{T}}_s = \bm{T}_s/\sigma_T .
+\end{equation}
+不要对每个状态单独归一化 $\bm{T}_s$，否则会破坏状态间绝对尺度信息。
+
+\section{模型设计}
+\subsection{总体框架}
+网络应先从多个 probe 散斑中提取状态表征，再生成该状态的复数传输矩阵：
+\begin{equation}
+    \{\bm{Y}^{s}_{k}\}_{k=1}^{K}
+    \xrightarrow{\mathrm{probe\ encoder}}
+    \{\bm{h}_{s,k}\}_{k=1}^{K}
+    \xrightarrow{\mathrm{aggregation}}
+    \bm{z}_s
+    \xrightarrow{\mathrm{decoder}}
+    \widehat{\bm{T}}_s .
+\end{equation}
+其中 $\bm{z}_s$ 是当前 MMF 状态的 latent representation。
+
+\subsection{Direct Tm Predictor}
+第一条路线是直接预测 $\widehat{\bm{T}}_s$：
+\begin{equation}
+    \bm{z}_s \xrightarrow{D_{\psi}}
+    [\operatorname{Re}(\widehat{\bm{T}}_s),
+     \operatorname{Im}(\widehat{\bm{T}}_s)] .
+\end{equation}
+推荐组件如下：
+\begin{enumerate}
+    \item \textbf{Per-probe CNN encoder:} 每个 $32\times32$ probe 散斑经过共享 CNN 得到 $\bm{h}_{s,k}$。
+    \item \textbf{Probe condition embedding:} 若显式使用 probe 输入系数 $\bm{a}_k$，则将 $\operatorname{Re}(\bm{a}_k)$ 和 $\operatorname{Im}(\bm{a}_k)$ 经 MLP 编码后与散斑特征拼接。
+    \item \textbf{Probe aggregation:} 第一版使用 mean pooling；后续比较 attention pooling 或小型 Transformer pooling。
+    \item \textbf{Tm decoder:} 从 $\bm{z}_s$ 解码到 $2\times512\times512$。为控制参数量，优先考虑低秩、分块或卷积式 decoder，而不是单个巨大全连接层。
+\end{enumerate}
+Direct Predictor 表达能力强，适合作为主 baseline；风险是如果只依赖矩阵监督，可能学到元素级近似而非物理可用的传输算子，因此必须结合 forward 与 Gram 约束。
+
+\subsection{Physics Generator Network}
+第二条路线预测传播矩阵的生成元。若状态变化可由近似 Hermitian 的耦合生成元描述，则
+\begin{equation}
+    \bm{B}_s = \operatorname{diag}(\bm{\beta})+\Delta\bm{B}_s,
+    \qquad
+    \Delta\bm{B}_s^H=\Delta\bm{B}_s,
+\end{equation}
+\begin{equation}
+    \widehat{\bm{T}}_s = \exp(i\widehat{\bm{B}}_sL) .
+\end{equation}
+实现中可由网络预测 $\Delta\widehat{\bm{B}}_s$，再通过 Hermitian eigendecomposition 得到
+\begin{equation}
+    \widehat{\bm{B}}_s=Q\Lambda Q^H,
+    \qquad
+    \widehat{\bm{T}}_s=Q\exp(i\Lambda L)Q^H .
+\end{equation}
+该结构物理先验强，输出天然接近酉传播矩阵；但若真实 $\bm{T}_s$ 因模式截断、投影误差或损耗而明显非酉，模型可能过约束。此外，$512\times512$ 复矩阵 batch eigendecomposition 的显存、速度和梯度稳定性必须单独验证。
+
+\subsection{Physics Generator + Residual Correction}
+更稳的折中方案是
+\begin{equation}
+    \widehat{\bm{T}}_s
+    = \widehat{\bm{T}}^{\mathrm{phys}}_s
+    + \gamma\widehat{\bm{R}}_s,
+\end{equation}
+其中 $\widehat{\bm{T}}^{\mathrm{phys}}_s$ 由 Hermitian generator 生成，$\widehat{\bm{R}}_s$ 是小幅 residual correction。该方案保留主要物理结构，同时允许网络补偿非酉效应和模型误差。
+
+\subsection{现有 CNN Prototype 的定位}
+现有 notebook \texttt{intensity\_to\_tm\_physics\_net\_local\_cuda\_cached.ipynb} 的核心思想是：每个 probe 散斑经 CNN 编码，probe 输入系数经 MLP 编码，多个 probe 特征做 mean pooling，然后预测 Hermitian coupling $\Delta\bm{B}$，最后通过 eigendecomposition 构造
+\begin{equation}
+    \widehat{\bm{T}}=\exp(i\widehat{\bm{B}}L) .
+\end{equation}
+因此它更接近 Physics Generator Network，而不是普通 CNN 回归器。这个方向值得保留，但当前主要是小规模验证：
+\begin{equation}
+    N_m=16,\qquad K=64,\qquad \bm{T}\in\mathbb{C}^{16\times16} .
+\end{equation}
+正式任务为 $N_m=512$，不能简单按比例放大。放大前需要验证：真实 $\bm{T}^H\bm{T}$ 与 $\bm{I}$ 的偏差、$512\times512$ eigendecomposition 的代价，以及 mean pooling 是否足以整合大量 probe 信息。
+
+\section{损失函数}
+Primary objective 的总损失由相位对齐 Tm 监督、forward consistency、Gram 结构约束组成：
+\begin{equation}
+    \mathcal{L}_{\mathrm{primary}}
+    = \lambda_T\mathcal{L}_{T}
+    + \lambda_F\mathcal{L}_{F}
+    + \lambda_G\mathcal{L}_{G} .
+\end{equation}
+
+\subsection{Global Phase Aligned Tm Loss}
+复数 TM 存在全局相位退化。令
+\begin{equation}
+    c_s=\operatorname{Tr}\left(\bm{T}_s^H\widehat{\bm{T}}_s\right),
+    \qquad
+    \phi_s=\arg(c_s) .
+\end{equation}
+对预测矩阵相位对齐：
+\begin{equation}
+    \widehat{\bm{T}}^{\mathrm{align}}_s
+    = \widehat{\bm{T}}_s e^{-i\phi_s} .
+\end{equation}
+主监督损失为
+\begin{equation}
+    \mathcal{L}_{T}
+    = \frac{\left\|\widehat{\bm{T}}^{\mathrm{align}}_s-\bm{T}_s\right\|_F^2}
+    {\left\|\bm{T}_s\right\|_F^2+\epsilon} .
+\end{equation}
+该项是 primary objective 的主损失。
+
+\subsection{Probe Forward Consistency Loss}
+使用预测矩阵重新生成训练 probe 输出：
+\begin{equation}
+    \widehat{\bm{Y}}^{s}_{\mathrm{probe,train}}
+    = |\bm{M}\widehat{\bm{T}}_s\bm{A}_{\mathrm{train}}| .
+\end{equation}
+forward loss 为
+\begin{equation}
+    \mathcal{L}_{F}
+    = \frac{\left\|\mathcal{N}(\widehat{\bm{Y}}^{s}_{\mathrm{probe,train}})
+    -\mathcal{N}(\bm{Y}^{s}_{\mathrm{probe,train}})\right\|_2^2}
+    {\left\|\mathcal{N}(\bm{Y}^{s}_{\mathrm{probe,train}})\right\|_2^2+\epsilon} .
+\end{equation}
+训练时使用 train probes，验证时必须额外报告 held-out probes 上的 forward error。
+
+\subsection{Gram / Unitary Structure Loss}
+理想无损完整模式空间中 $\bm{T}^H\bm{T}\approx\bm{I}$。但真实数据可能受模式截断、数值误差和 mode-dependent loss 影响，因此第一版优先匹配真实 Gram 结构：
+\begin{equation}
+    \bm{G}_s=\bm{T}_s^H\bm{T}_s,
+    \qquad
+    \widehat{\bm{G}}_s=\widehat{\bm{T}}_s^H\widehat{\bm{T}}_s .
+\end{equation}
+\begin{equation}
+    \mathcal{L}_{G}
+    = \frac{\left\|\widehat{\bm{G}}_s-\bm{G}_s\right\|_F^2}
+    {\left\|\bm{G}_s\right\|_F^2+\epsilon} .
+\end{equation}
+若统计发现真实 $\bm{T}_s$ 已高度接近酉矩阵，再考虑加入
+\begin{equation}
+    \mathcal{L}_{U}
+    = \frac{\left\|\widehat{\bm{T}}_s^H\widehat{\bm{T}}_s-\bm{I}\right\|_F^2}
+    {\left\|\bm{I}\right\|_F^2} .
+\end{equation}
+只使用 diagonal 约束是不充分的，因为它只能约束每列能量，不能约束不同列之间的正交性。
+
+\subsection{权重与 Ablation}
+第一版建议
+\begin{equation}
+    \lambda_T=1,
+    \qquad
+    \lambda_F\in[0.05,0.1],
+    \qquad
+    \lambda_G\in[10^{-3},10^{-2}] .
+\end{equation}
+推荐 ablation 顺序：
+\begin{equation}
+    \mathcal{L}_T
+    \rightarrow
+    \mathcal{L}_T+\mathcal{L}_F
+    \rightarrow
+    \mathcal{L}_T+\mathcal{L}_F+\mathcal{L}_G .
+\end{equation}
+
+\section{训练策略}
+\subsection{是否需要预训练}
+建议使用预训练，但预训练应围绕 MMF 状态表征和物理一致性设计，而不是泛泛做图像自监督。推荐三类预训练方式。
+
+\paragraph{Forward-only encoder pretraining.}
+将 probe 集合拆成 context probes 和 target probes：
+\begin{equation}
+    \bm{Y}^{s}_{\mathrm{context}}
+    \xrightarrow{E_\theta}
+    \bm{z}_s
+    \xrightarrow{D_\psi}
+    \widehat{\bm{Y}}^{s}_{\mathrm{target}} .
+\end{equation}
+损失为
+\begin{equation}
+    \mathcal{L}_{\mathrm{pre,F}}
+    = \left\|\mathcal{N}(\widehat{\bm{Y}}^{s}_{\mathrm{target}})
+    -\mathcal{N}(\bm{Y}^{s}_{\mathrm{target}})\right\|_2^2 .
+\end{equation}
+该任务迫使 encoder 学习状态表征，而不是记住单个 probe 纹理。
+
+\paragraph{Tm supervised warm-up.}
+正式联合训练前，先只使用 $\mathcal{L}_T$：
+\begin{equation}
+    \mathcal{L}_{\mathrm{warmup}}=\mathcal{L}_T .
+\end{equation}
+等 $\widehat{\bm{T}}_s$ 具有基本矩阵形态后，再加入 $\mathcal{L}_F$ 和 $\mathcal{L}_G$。
+
+\paragraph{Physics decoder pretraining.}
+对于 Physics Generator Network，可先验证
+\begin{equation}
+    \bm{z}_s\rightarrow\Delta\widehat{\bm{B}}_s\rightarrow\widehat{\bm{T}}_s
+\end{equation}
+是否有足够表达能力覆盖真实 $\bm{T}$ 分布。该步骤可以用曲率参数、随机 latent 或 autoencoder 方式学习 $\bm{T}$ manifold。
+
+\subsection{推荐训练流程}
+如果训练资源有限，最优先保留 Tm supervised warm-up；forward-only pretraining 作为第二优先级。推荐流程：
+\begin{enumerate}
+    \item optional: context-to-target probe forward pretraining；
+    \item supervised warm-up: 只使用 $\mathcal{L}_T$ 训练 Tm predictor；
+    \item full training: 加入 $\mathcal{L}_F$ 和 $\mathcal{L}_G$；
+    \item ablation: 比较无预训练、forward-only 预训练、Tm warm-up 三种设置。
+\end{enumerate}
+预训练阶段应加入 probe dropout、噪声扰动、不同 probe 子集重采样，并始终用 held-out probe forward error 检查是否真正利用当前状态观测。
+
+\section{评估指标}
+训练过程中至少报告以下指标。
+
+\paragraph{Phase-aligned relative Tm error.}
+\begin{equation}
+    E_T = \frac{\left\|\widehat{\bm{T}}^{\mathrm{align}}_s-\bm{T}_s\right\|_F}
+    {\left\|\bm{T}_s\right\|_F+\epsilon} .
+\end{equation}
+
+\paragraph{Train-probe forward error.}
+\begin{equation}
+    E_{F,\mathrm{train}}
+    = \frac{\left\|\mathcal{N}(|\bm{M}\widehat{\bm{T}}_s\bm{A}_{\mathrm{train}}|)
+    -\mathcal{N}(|\bm{M}\bm{T}_s\bm{A}_{\mathrm{train}}|)\right\|_2}
+    {\left\|\mathcal{N}(|\bm{M}\bm{T}_s\bm{A}_{\mathrm{train}}|)\right\|_2+\epsilon} .
+\end{equation}
+
+\paragraph{Holdout-probe forward error.}
+\begin{equation}
+    E_{F,\mathrm{holdout}}
+    = \frac{\left\|\mathcal{N}(|\bm{M}\widehat{\bm{T}}_s\bm{A}_{\mathrm{holdout}}|)
+    -\mathcal{N}(|\bm{M}\bm{T}_s\bm{A}_{\mathrm{holdout}}|)\right\|_2}
+    {\left\|\mathcal{N}(|\bm{M}\bm{T}_s\bm{A}_{\mathrm{holdout}}|)\right\|_2+\epsilon} .
+\end{equation}
+
+\paragraph{Gram error.}
+\begin{equation}
+    E_G = \frac{\left\|\widehat{\bm{T}}_s^H\widehat{\bm{T}}_s
+    -\bm{T}_s^H\bm{T}_s\right\|_F}
+    {\left\|\bm{T}_s^H\bm{T}_s\right\|_F+\epsilon} .
+\end{equation}
+最关键的验证指标是 $E_{F,\mathrm{holdout}}$。如果 $E_T$ 低但 holdout forward error 高，说明网络可能只学到了矩阵元素近似，而没有学到可泛化的物理传输算子。
+
+\section{实验计划}
+\subsection{必要 Ablation}
+按顶会实验逻辑，至少应包含以下比较：
+\begin{enumerate}
+    \item \textbf{Loss ablation:} $\mathcal{L}_T$、$\mathcal{L}_T+\mathcal{L}_F$、$\mathcal{L}_T+\mathcal{L}_F+\mathcal{L}_G$。
+    \item \textbf{Phase alignment ablation:} 普通 complex MSE vs. global phase aligned loss。
+    \item \textbf{Model ablation:} Direct Predictor vs. Physics Generator vs. Physics + Residual。
+    \item \textbf{Probe aggregation ablation:} mean pooling vs. attention pooling vs. Transformer pooling。
+    \item \textbf{Pretraining ablation:} no pretraining vs. Tm warm-up vs. forward-only encoder pretraining。
+\end{enumerate}
+
+\subsection{报告口径}
+最终表格不应只报告训练 loss，而应同时报告：phase-aligned Tm error、held-out forward error、Gram error、推理时间和显存占用。若进入 downstream 恢复任务，再额外报告输入恢复精度。
+
+\section{流程图}
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=1.25cm and 1.35cm,
+    data/.style={draw, trapezium, trapezium left angle=70, trapezium right angle=110, align=center, minimum width=3.1cm, minimum height=1.0cm},
+    block/.style={draw, rounded corners, align=center, minimum width=3.3cm, minimum height=1.05cm},
+    loss/.style={draw, ellipse, align=center, minimum width=2.7cm, minimum height=0.9cm},
+    arrow/.style={-{Latex[length=2.5mm]}, thick}
+]
+
+\node[data] (probe) {固定 train probes\\$\bm{A}_{\mathrm{train}}$};
+\node[data, below=of probe] (state) {MMF 状态 $s$\\曲率/位置/形变};
+\node[block, right=of probe] (phys) {真实前向模型\\$|\bm{M}\bm{T}_s\bm{A}_{\mathrm{train}}|$};
+\node[data, right=of phys] (speckle) {网络输入\\$\bm{Y}^{s}_{\mathrm{probe,train}}$};
+\node[block, right=of speckle] (enc) {Probe Encoder\\CNN + aggregation};
+\node[block, right=of enc] (dec) {Tm Decoder\\Direct / Physics / Residual};
+\node[data, right=of dec] (that) {预测矩阵\\$\widehat{\bm{T}}_s$};
+\node[data, above=of that] (ttrue) {真实标签\\$\bm{T}_s$};
+\node[data, above=of enc] (holdout) {held-out probes\\只用于验证};
+
+\node[loss, below=of dec] (lt) {$\mathcal{L}_T$\\相位对齐};
+\node[loss, below=of enc] (lf) {$\mathcal{L}_F$\\forward 一致性};
+\node[loss, below=of speckle] (lg) {$\mathcal{L}_G$\\Gram 结构};
+
+\draw[arrow] (probe) -- (phys);
+\draw[arrow] (state) -- (phys);
+\draw[arrow] (phys) -- (speckle);
+\draw[arrow] (speckle) -- (enc);
+\draw[arrow] (enc) -- (dec);
+\draw[arrow] (dec) -- (that);
+\draw[arrow] (that) -- (lt);
+\draw[arrow] (ttrue) -- (lt);
+\draw[arrow] (that) -- (lf);
+\draw[arrow] (speckle) -- (lf);
+\draw[arrow] (that) -- (lg);
+\draw[arrow] (ttrue) -- (lg);
+\draw[arrow] (holdout) -- (lf);
+
+\end{tikzpicture}%
+}
+\caption{Primary objective 的数据流、模型结构与损失设计。核心验证指标是 held-out probe forward error。}
+\end{figure}
+
+\section{当前定稿}
+第一版实现建议如下：
+\begin{itemize}
+    \item 输入：$K_{\mathrm{tr}}$ 个固定 probe 的输出幅度散斑，形状为 $(K_{\mathrm{tr}},32,32)$。
+    \item 输出：$\widehat{\bm{T}}_s$ 的实部和虚部，形状为 $(2,512,512)$。
+    \item 主模型：先实现 Direct Tm Predictor 作为 baseline，再实现 Physics Generator 分支。
+    \item 主损失：global phase aligned $\mathcal{L}_T$。
+    \item 辅助损失：train probe forward consistency $\mathcal{L}_F$。
+    \item 结构正则：Gram matching $\mathcal{L}_G$，优先匹配 $\bm{T}^H\bm{T}$，暂不强制匹配单位阵。
+    \item 训练策略：优先使用 Tm supervised warm-up，再进入 full loss 训练。
+    \item 核心验证：held-out probe forward error。
+\end{itemize}
+
+\end{document}

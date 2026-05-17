@@ -1,0 +1,261 @@
+MMF 数据生成速度瓶颈分析
+=========================
+
+分析来源
+--------
+文件：speed_bn/测试.ipynb
+
+本次结果对应 full_shape 配置，而不是 fast/smoke 配置。关键配置如下：
+
+  npoints       = 128
+  n_modes_keep  = 512
+  n_kappas      = 8
+  n_probes      = 16
+  M shape       = (16384, 512)
+  A_in shape    = (512, 16)
+  CUDA          = True
+
+因此该结果可以代表正式 128x128 物理网格、512 模式条件下的单状态生成瓶颈。
+
+
+一、总体结论
+------------
+当前正式数据生成的主瓶颈不是 speckle 前向，也不是 HDF5 写盘，而是：
+
+  modes.getPropagationMatrix(distance=..., curvature=...)
+
+尤其是 curvature 非零时，单状态 Tm 生成耗时从十几秒到三十多秒不等。
+
+本次 benchmark 的均值：
+
+  Mean Tm seconds/state          = 16.9613 s
+  Mean NumPy speckle seconds     = 0.00857 s
+  Serial Tm-only 25k estimate    = 117.79 h
+  Serial Tm+speckle 25k estimate = 117.85 h
+
+也就是说，在当前 n_probes=16 的测试下，speckle 计算几乎可以忽略。
+即使正式数据 n_probes=2048，speckle 成本会增加，但 Tm 生成仍然是第一瓶颈。
+
+
+二、分阶段耗时
+--------------
+1. 模式求解与 M 构建
+
+  solve modes + build M: 4.0331 s
+  prepare probes + pinv(M): 1.1954 s
+
+这两个步骤只在每次生成任务开始时执行一次，不随 25000 个状态线性增长。
+因此它们不是正式生成的主瓶颈。
+
+
+2. Tm 生成
+
+各曲率点结果：
+
+  kappa=0       Tm time=0.0116 s
+  kappa=0.4286  Tm time=14.3199 s
+  kappa=0.8571  Tm time=28.4619 s
+  kappa=1.286   Tm time=31.8117 s
+  kappa=1.714   Tm time=23.2549 s
+  kappa=2.143   Tm time=12.5070 s
+  kappa=2.571   Tm time=12.6088 s
+  kappa=3       Tm time=12.7143 s
+
+统计：
+
+  mean   = 16.9613 s
+  median = 13.5171 s
+  min    = 0.0116 s
+  max    = 31.8117 s
+
+重要观察：
+
+  - kappa=0 的直光纤传播矩阵几乎瞬间完成。
+  - 只要 curvature 非零，耗时立刻上升到 12--32 秒。
+  - 不同曲率的耗时不单调，中间曲率 kappa≈0.86--1.29 最慢。
+
+这说明 pyMMF 对弯曲光纤 Tm 的计算路径与直光纤完全不同。
+直光纤很可能只是对 beta 做相位传播；弯曲光纤则可能调用 getCurvedModes、
+模式重投影、矩阵指数或类似高成本过程。
+
+
+3. Speckle 前向
+
+NumPy:
+
+  mean   = 0.00857 s/state
+  median = 0.00747 s/state
+  min    = 0.00649 s/state
+  max    = 0.01474 s/state
+
+Torch CUDA:
+
+  mean   = 0.04448 s/state
+  median = 0.05495 s/state
+  min    = 0.00887 s/state
+  max    = 0.07335 s/state
+
+在 n_probes=16 的测试下，NumPy 比 Torch 更快。
+原因很可能是数据规模太小，GPU kernel launch 与 CPU-GPU 数据拷贝开销超过了矩阵乘法收益。
+
+正式 n_probes=2048 时，需要重新测试。较大的 probe batch 可能让 GPU 变得有优势。
+但从当前结果看，优化 speckle 不是第一优先级。
+
+
+4. HDF5 写入
+
+8 个 full_shape 状态写入结果：
+
+  batch=1  write_time=0.0298 s, file=16.26 MB
+  batch=2  write_time=0.0238 s, file=16.26 MB
+  batch=4  write_time=0.0234 s, file=16.26 MB
+  batch=8  write_time=0.0221 s, file=16.26 MB
+
+结论：
+
+  - 当前小规模测试下，写盘不是瓶颈。
+  - 批量写入比单状态写入略快，但差距很小。
+  - 正式 n_probes=2048 时，speckle 数据量会大很多，I/O 需要重新测试。
+
+
+三、正式 25000 状态耗时估算
+--------------------------
+按当前 full_shape 的 Tm 生成均值估算：
+
+  单进程 Tm-only:
+    16.9613 * 25000 / 3600 = 117.79 小时
+
+  单进程 Tm + 当前 n_probes=16 speckle:
+    约 117.85 小时
+
+理想多进程 Tm-only：
+
+  2 workers   约 58.89 小时
+  4 workers   约 29.45 小时
+  8 workers   约 14.72 小时
+  16 workers  约  7.36 小时
+
+这些是理想线性加速估计。实际会受到 CPU 核数、内存带宽、pyMMF 内部线程、
+进程启动成本和写盘方式影响。
+
+
+四、当前最值得做的优化
+----------------------
+优先级 1：不要把 25000 个 curved Tm 全部用单进程 pyMMF 精确算完。
+
+原因：
+
+  - 单进程估计接近 5 天。
+  - speckle 和 HDF5 不是主瓶颈。
+  - 外层 notebook 优化无法解决每个 curved Tm 约 17 秒的问题。
+
+
+优先级 2：检查 pyMMF 的弯曲矩阵路径。
+
+重点阅读：
+
+  ../pyMMF/pyMMF/modes.py
+
+重点函数：
+
+  getPropagationMatrix
+  getCurvedModes
+
+需要确认：
+
+  - 每个 kappa 是否都重新计算 curved modes。
+  - 是否重复构造不随 kappa 变化的矩阵。
+  - 是否每次都做大规模矩阵指数 expm。
+  - 是否存在可缓存的 overlap/coupling basis。
+
+如果存在可缓存项，从 pyMMF 内部或 wrapper 层缓存，可能带来数量级优化。
+
+
+优先级 3：做多进程 Tm 分片。
+
+推荐架构：
+
+  worker 0 -> temp_part_000.h5
+  worker 1 -> temp_part_001.h5
+  ...
+  merge    -> final mmf_dataset.h5
+
+不要多个进程同时写同一个 HDF5。
+
+每个 worker 内部：
+
+  - 独立加载 pyMMF
+  - 独立 solve modes
+  - 负责一段 kappa
+  - 写自己的 Tm 临时文件
+
+虽然每个 worker 重复一次 solve modes 约 4 秒，但相对于每个状态 17 秒、
+每个 worker 数千状态来说，这个开销可以忽略。
+
+
+优先级 4：Tm 和 speckle 分阶段。
+
+建议先生成：
+
+  mmf_tm_parts/*.h5
+
+只包含：
+
+  Tm
+  kappas
+  split_labels
+  M
+  A_in
+  probe_bits
+
+然后第二阶段再用 GPU 或 CPU 批量生成 speckle。
+
+好处：
+
+  - Tm 生成失败时可以断点续跑。
+  - speckle 参数或 probe 数量调整时不需要重算 Tm。
+  - 可以分别优化 CPU-bound 的 Tm 和 GPU/I/O-bound 的 speckle。
+
+
+优先级 5：重新评估是否真的需要 25000 个精确 curved Tm。
+
+如果 kappa 是一维连续变量，可以考虑：
+
+  - 精确计算较少曲率点，例如 500、1000 或 2000 个；
+  - 用插值或低秩模型近似 Tm(kappa)；
+  - 或训练模型时直接把 kappa 连续性纳入设计。
+
+这需要验证物理误差，但可能比 brute-force 25000 个 pyMMF curved states 更合理。
+
+
+五、下一步建议
+--------------
+建议按以下顺序推进：
+
+1. 在 speed_bn 中新增 pyMMF 内部剖析 notebook 或脚本。
+   目标是拆开 getPropagationMatrix(curvature) 内部耗时。
+
+2. 写一个多进程 Tm-only prototype。
+   只生成 64 或 128 个状态，测试实际并行效率。
+
+3. 写一个 Tm parts 合并脚本。
+   确保分片生成可以合成统一 HDF5。
+
+4. 单独 benchmark 正式 n_probes=2048 的 speckle。
+   当前 n_probes=16 下 NumPy 更快，但不能代表正式 speckle 成本。
+
+5. 如果多进程后仍太慢，再改 pyMMF 缓存逻辑或研究 Tm(kappa) 插值。
+
+
+六、当前判断
+------------
+是否要从根本 pyMMF 入手？
+
+结论：需要，但应先做外部并行原型。
+
+原因：
+
+  - 数据已经证明 curved getPropagationMatrix 是绝对主瓶颈。
+  - 多进程可以较快把 118 小时降到十几小时甚至个位数小时。
+  - 但如果目标是 30--45 分钟级别，仅靠多进程不够，最终需要研究 pyMMF 内部弯曲矩阵的重复计算与缓存。
+

@@ -1,0 +1,299 @@
+﻿\documentclass[11pt,a4paper]{article}
+
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\geometry{margin=2.4cm}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue
+}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  columns=fullflexible,
+  frame=single,
+  backgroundcolor=\color{gray!6}
+}
+
+\title{MMF 数据生成程序说明}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{程序目标}
+
+本文档说明 \texttt{data\_maker.ipynb} 的用途、主要参数、输出数据结构和运行方式。
+该 notebook 使用 pyMMF 生成多模光纤（MMF）仿真数据，用于比较
+``预训练 + CNN'' 与 Transformer 架构在以下任务中的表现：
+
+\begin{enumerate}
+  \item 根据已知二值相位探测输入的输出散斑幅度预测光纤传输矩阵 $T_m$；
+  \item 使用预测得到的 $T_m$ 反演恢复未知输入。
+\end{enumerate}
+
+核心前向模型为
+\begin{equation}
+  e_{\mathrm{out}}
+  =
+  M T_m M^{+} e_{\mathrm{in}},
+\end{equation}
+其中 $M$ 是模式矩阵，$M^{+}$ 是 $M$ 的 Moore--Penrose 伪逆。
+程序实际先将探测输入投影到模式空间：
+\begin{equation}
+  a_{\mathrm{in}} = M^{+} e_{\mathrm{in}},
+\end{equation}
+再计算
+\begin{equation}
+  e_{\mathrm{out}} = M T_m a_{\mathrm{in}}.
+\end{equation}
+
+\section{物理与数值设置}
+
+正式数据集采用 GRIN 多模光纤模型。主要物理参数如下：
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+参数 & 符号 & 默认值 \\
+\midrule
+波长 & $\lambda$ & $0.633\,\mu\mathrm{m}$ \\
+纤芯半径 & $a$ & $35\,\mu\mathrm{m}$ \\
+数值孔径 & NA & 0.20 \\
+芯折射率 & $n_1$ & 1.457 \\
+光纤长度 & $L$ & 1 m \\
+仿真区域 & -- & $90\,\mu\mathrm{m} \times 90\,\mu\mathrm{m}$ \\
+正式物理网格 & -- & $128 \times 128$ \\
+网络输入/相机网格 & -- & $32 \times 32$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+Note: the initial draft used $a=25\,\mu\mathrm{m}$, but this gives only about
+348 modes with pyMMF's GRIN radial solver under the current single-polarization
+setting. The common $V^2/2$ estimate is too optimistic for this configuration;
+the observed count is closer to the GRIN single-polarization scale $V^2/8$.
+The default radius is therefore set to $35\,\mu\mathrm{m}$, with
+$V\approx 69.5$ and $V^2/8\approx 604$, so that the first 512 modes can be
+retained.
+
+弯曲状态由曲率 $\kappa$ 参数化。程序中使用
+\begin{equation}
+  \kappa \in [0, 3]\,\mathrm{m}^{-1}.
+\end{equation}
+当 $\kappa=0$ 时表示直光纤；当 $\kappa>0$ 时，传给 pyMMF 的弯曲半径为
+\begin{equation}
+  R_{\mu m} = \frac{10^6}{\kappa},
+\end{equation}
+单位为微米。默认弯曲方向为 $x$ 方向，对应 pyMMF 参数
+\begin{lstlisting}[language=Python]
+curvature = [1e6 / kappa, None]
+\end{lstlisting}
+
+\section{运行模式与关键开关}
+
+notebook 默认使用 \texttt{smoke} 模式，避免本地调试时直接生成大文件。
+
+\begin{lstlisting}[language=Python]
+RUN_MODE = "smoke"  # "smoke" or "full"
+WRITE_SPECKLES = True
+USE_GPU_FOR_SPECKLES = True
+USE_COMPRESSION = False
+OVERWRITE = True
+\end{lstlisting}
+
+\subsection{RUN\_MODE}
+
+\texttt{RUN\_MODE} 控制数据规模。
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+模式 & 物理网格 & 保留模式数 & 状态数 & train probes & holdout probes \\
+\midrule
+\texttt{smoke} & $32\times32$ & 8 & 3 & 4 & 2 \\
+\texttt{full} & $128\times128$ & 512 & 25000 & 1920 & 128 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\texttt{smoke} 会压缩尺寸和样本量，只用于验证流程是否跑通。
+\texttt{full} 才是正式数据生成设置。
+
+The notebook also provides a \texttt{tiny} mode for a production-shape
+intermediate dataset. It uses the same $128\times128$ physical grid, 512 modes,
+1920 training probes and 128 hold-out probes as \texttt{full}, but only
+generates 2000 fiber states. Its output path is
+\texttt{./mmf\_dataset\_tiny/mmf\_dataset\_tiny.h5}. The \texttt{full} mode
+keeps 25000 states and writes to \texttt{./mmf\_dataset/mmf\_dataset.h5}.
+
+\subsection{WRITE\_SPECKLES}
+
+\texttt{WRITE\_SPECKLES} 控制是否生成并写入散斑数据。
+
+\begin{itemize}
+  \item \texttt{True}：写入 \texttt{speckle\_train} 和 \texttt{speckle\_holdout}；
+  \item \texttt{False}：只写入 $T_m$、$M$、$A_{\mathrm{in}}$、探测图案和状态标签。
+\end{itemize}
+
+正式数据集中散斑数组是最大的部分。若只想测试 $T_m$ 生成速度或 HDF5 结构，
+可以先将该开关设为 \texttt{False}。
+
+\subsection{USE\_GPU\_FOR\_SPECKLES}
+
+该开关控制散斑前向传播是否使用 GPU。
+如果当前环境中 PyTorch 和 CUDA 可用，则程序使用 GPU 计算
+\[
+  M T_m A_{\mathrm{in}}.
+\]
+如果不可用，则自动退回 NumPy CPU 计算。
+该开关只影响散斑前向传播，不影响 pyMMF 求解 $T_m$。
+
+\subsection{USE\_FAST\_TM and FAST\_TM\_METHOD}
+
+The notebook now supports an accelerated Tm path through \texttt{fast\_tm.py},
+which should be placed in the same folder as \texttt{data\_maker.ipynb}. This
+avoids hard-coded local paths and is suitable for remote terminal runs.
+
+\begin{lstlisting}[language=Python]
+USE_FAST_TM = True
+FAST_TM_METHOD = "eigh"  # "eigh" or "expm"
+\end{lstlisting}
+
+When \texttt{USE\_FAST\_TM=True}, the program uses a cached
+\texttt{FastTMBuilder}. It caches the coordinate-overlap matrix and avoids
+recomputing expensive terms for every curvature state. The \texttt{eigh}
+method uses Hermitian eigendecomposition; \texttt{expm} keeps the dense matrix
+exponential but still uses cached overlaps. Set \texttt{USE\_FAST\_TM=False} to
+fall back to the original pyMMF \texttt{getPropagationMatrix}.
+
+\subsection{USE\_COMPRESSION}
+
+\texttt{USE\_COMPRESSION=True} 时，HDF5 数据集使用 \texttt{lzf} 压缩。
+压缩可以节省磁盘空间，但会降低写入速度。若磁盘空间足够，正式生成建议先使用
+\texttt{False}。
+
+\subsection{OVERWRITE}
+
+\texttt{OVERWRITE=True} 时，如果输出 HDF5 文件已存在，程序会删除旧文件并重新生成。
+正式大规模运行时，可以设为 \texttt{False}，避免误覆盖已有数据。
+
+\section{数据生成流程}
+
+程序主要流程如下：
+
+\begin{enumerate}
+  \item 导入 pyMMF，并创建 GRIN 折射率分布；
+  \item 调用 radial solver 求解模式，并截断保留前 $N$ 个模式；
+  \item 得到模式矩阵 $M$；
+  \item 生成统一的二值相位探测输入，像素取值对应相位 $\{0,\pi\}$；
+  \item 将 $32\times32$ 探测图案嵌入物理网格，并用纤芯圆形 mask 截断；
+  \item 计算 $A_{\mathrm{in}}=M^{+}E_{\mathrm{in}}$；
+  \item 按曲率 $\kappa$ 生成每个状态的 $T_m$；
+  \item 可选地计算输出散斑，并下采样到 $32\times32$；
+  \item 将所有结果写入 HDF5 文件。
+\end{enumerate}
+
+\section{输出文件结构}
+
+默认输出路径为：
+\begin{lstlisting}
+./mmf_dataset_smoke/mmf_dataset_smoke.h5  # smoke
+./mmf_dataset/mmf_dataset.h5              # full
+\end{lstlisting}
+
+HDF5 中的主要数据集如下：
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+名称 & full 形状 & 数据类型 \\
+\midrule
+\texttt{M} & $(16384, 512)$ & complex64 \\
+\texttt{A\_in} & $(512, 2048)$ & complex64 \\
+\texttt{probe\_bits} & $(2048, 32, 32)$ & uint8 \\
+\texttt{probe\_fields\_32} & $(2048, 32, 32)$ & complex64 \\
+\texttt{kappas} & $(25000,)$ & float32 \\
+\texttt{split\_labels} & $(25000,)$ & string \\
+\texttt{Tm} & $(25000, 512, 512)$ & complex64 \\
+\texttt{speckle\_train} & $(25000, 1920, 32, 32)$ & float16 \\
+\texttt{speckle\_holdout} & $(25000, 128, 32, 32)$ & float16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+如果 \texttt{WRITE\_SPECKLES=False}，则不会创建
+\texttt{speckle\_train} 和 \texttt{speckle\_holdout}。
+
+\section{数据划分}
+
+状态按曲率 $\kappa$ 分层划分。默认将曲率范围分成 10 层，每层内部按近似
+8:1:1 划分为：
+\begin{itemize}
+  \item \texttt{train}
+  \item \texttt{val}
+  \item \texttt{test}
+\end{itemize}
+
+探测输入在所有状态之间共享，其中前 1920 个为训练探测输入，后 128 个为
+hold-out 探测输入。hold-out 探测输入用于检查模型是否真正学习了 $T_m$，
+而不是只记住训练探测输入到散斑的映射。
+
+\section{可视化 cell}
+
+notebook 末尾提供了一个可选可视化 cell，用于 smoke test 后检查生成结果。
+可调参数如下：
+
+\begin{lstlisting}[language=Python]
+VIS_STATE_INDEX = 0
+VIS_TRAIN_PROBE_INDEX = 0
+VIS_HOLDOUT_PROBE_INDEX = 0
+VIS_SHOW_TM_PHASE = True
+\end{lstlisting}
+
+该 cell 会显示：
+\begin{itemize}
+  \item 一个二值相位探测输入；
+  \item 当前状态的 $|T_m|$；
+  \item 可选的 $\angle T_m$；
+  \item 一个训练散斑；
+  \item 一个 hold-out 散斑。
+\end{itemize}
+
+大规模生成时可以跳过该 cell，以免额外占用时间和内存。
+
+\section{运行建议}
+
+推荐运行顺序如下：
+
+\begin{enumerate}
+  \item 保持 \texttt{RUN\_MODE="smoke"}，运行整个 notebook；
+  \item 确认 HDF5 文件结构、shape 和可视化结果正常；
+  \item 如需测试正式尺寸但不想大量生成，可临时新增小状态数的配置；
+  \item 正式生成前检查磁盘空间，full 模式未压缩数据约为 150 GB；
+  \item 正式生成时将 \texttt{OVERWRITE} 设为 \texttt{False} 可避免误删旧结果。
+\end{enumerate}
+
+运行环境至少需要：
+\begin{lstlisting}
+numpy
+scipy
+h5py
+tqdm
+matplotlib
+\end{lstlisting}
+
+若希望启用 GPU speckle 前向传播，还需要安装支持 CUDA 的 PyTorch。
+
+\end{document}

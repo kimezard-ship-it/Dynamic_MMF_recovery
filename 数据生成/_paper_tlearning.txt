@@ -1,0 +1,692 @@
+                  ARTICLE
+                  https://doi.org/10.1038/s42005-023-01410-x                OPEN
+
+                  Single-ended recovery of optical ﬁber transmission
+                  matrices using neural networks
+                  Yijie Zheng        1, Terry Wright1, Zhong Wen2,3, Qing Yang2,3 & George S. D. Gordon                                  1✉
+
+
+
+
+                  Ultra-thin multimode optical ﬁber imaging promises next-generation medical endoscopes
+                  reaching high image resolution for deep tissues. However, current technology suffers from
+                  severe optical distortion, as the ﬁber’s calibration is sensitive to bending and temperature and
+                  thus requires in vivo re-measurement with access to a single end only. We present a neural
+                  network (NN)-based approach to reconstruct the ﬁber’s transmission matrix (TM) based on
+1234567890():,;
+
+
+
+
+                  multi-wavelength reﬂection-mode measurements. We train two different NN architectures
+                  via a custom loss function insensitive to global phase-degeneracy: a fully connected NN and
+                  convolutional U-Net. We reconstruct the 64 × 64 complex-valued ﬁber TMs through a
+                  simulated single-ended optical ﬁber with ≤ 4% error and cross-validate on experimentally
+                  measured TMs, demonstrating both wide-ﬁeld and confocal scanning image reconstruction
+                  with small error. Our TM recovery approach is 4500 times faster, is more robust to ﬁber
+                  perturbation during characterization, and operates with non-square TMs.
+
+
+
+
+                  1 Optics and Photonics Research Group, Faculty of Engineering, University of Nottingham, Nottingham, UK. 2 State Key Laboratory of Extreme Photonics and
+
+                  Instrumentation, College of Optical Science and Engineering International Research Center for Advanced Photonics, Zhejiang University, Hangzhou, China.
+                  3 Research Center for Humanoid Sensing, Zhejiang Lab, Hangzhou, China. ✉email: george.gordon@nottingham.ac.uk
+
+
+                  COMMUNICATIONS PHYSICS | (2023)6:306 | https://doi.org/10.1038/s42005-023-01410-x | www.nature.com/commsphys                                          1
+ARTICLE                                                                    COMMUNICATIONS PHYSICS | https://doi.org/10.1038/s42005-023-01410-x
+
+
+
+
+U                                                                                for non-unitary TMs. The reﬂection matrix, Cλ 2 CM ´ M , where
+                                                                                                                                                           2   2
+         ltra-thin endoscopes are a promising technique for
+         enabling cell-scale imaging in difﬁcult-to-reach parts of               images are assumed to be M × M pixels, describes how an inci-
+                                                                                                      2
+         the body, with the potential to improve disease detection               dent ﬁeld Ein 2 CM is transformed via propagation through the
+in organs such as the pancreas and ovaries. Commercial products                  optical ﬁber, reﬂected by the reﬂector stack and ﬁnally transferred
+using imaging ﬁber bundles around 1mm in diameter are used in                    back through the ﬁber into an output ﬁeld Eout 2 CM at a
+                                                                                                                                             2
+
+bile ducts1 and ﬂexible and full-color imaging has been demon-                   wavelength of λ:
+strated using distal scanning mechanisms that are typically
+~2 mm in diameter2–4. To further reduce the size of endoscopes,                                                  Cλ Einλ ¼ Eoutλ                                   ð1Þ
+recent work has focused on imaging through ultra-thin multi-
+mode ﬁbers with diameters of 0.125 mm and has achieved in vivo
+                                                                                 The reﬂectance matrix, Cλ 2 CM ´ M , is obtained from a forward
+                                                                                                                               2      2
+
+ﬂuorescence imaging in brains of immobilized mice5. However,
+                                                                                 pass via the TM, Aλ 2 CM ´ M , reﬂection via the reﬂector stack,
+                                                                                                             2  2
+
+there are some key limitations of these imaging systems that use
+                                                                                 Rλ 2 CM ´ M , and then a return pass via the TM, A>       M2 ´ M2
+                                                                                           2   2
+ultra-thin optical ﬁber. First, the thinnest such imaging devices                                                                    λ 2C          .
+are made using multimode ﬁber (MMF), which suffers from                          It has been previously been shown that the forward TM at
+optical distortion that changes whenever the ﬁber is perturbed,                  wavelength λ, Aλ, can be unambiguously reconstructed based on
+particularly for longer ﬁbers (>1m) required to reach deep inside                the measured reﬂection matrices at 3 different wavelengths, with
+the human body6. Second, to calibrate this distortion, practical                 imaging performed at a fourth wavelength14. This requires design
+endoscopes made using MMF or some types of ﬁber bundle                           of a special reﬂector stack whose reﬂection matrix changes with
+require measurement of their transmission matrix (TM) which                      wavelength at a signiﬁcantly faster rate than the ﬁre TM, which
+requires transmitting a set of well-deﬁned modes of light from the               may be achieved by alternately stacking metasurface reﬂectors
+proximal facet to the distal facet where the resulting optical ﬁeld              with long-pass ﬁlters. A ﬁrst-order dispersion model is assumed
+must be measured. If calibration is required immediately before                  for the TM and has been experimentally validated to be >70%
+use (e.g. for in vivo use), such components would be required on                 accurate over a 5 nm bandwidth for a 1–2 m length MMF using
+the distal tip and would thus compromise the ultra-thin form                     110 modes, avoiding degeneracies arising from matrix
+factor7.                                                                         logarithms14, although recent work has shown MMF dispersion
+   A number of methods have been proposed to calibrate ﬁber                      modeling over a much greater bandwidth15. This leads to a set of
+TMs without distal access including guidestars8–10, beacons that                 3 non-linear quadratic-form equations:
+can be tracked11,12, or reﬂective structures on the ﬁber tips7,13,14.
+Gordon et al.14 proposed a single-ended method of TM recovery                                                  Cλ1 ¼ ATλ1 Rλ1 Aλ1                                  ð2Þ
+based on the ﬁber system shown in Fig. 1, with a specially
+designed reﬂector stack that provides different reﬂectances at                                                                T                     
+                                                                                                                        λ1                        λ1
+different wavelengths. This approach avoids the need for mea-
+                                                                                                  Cλ2 ¼       eðlog Aλ1 λ2 Þ        Rλ2 eðlog Aλ1 λ2 Þ             ð3Þ
+surement at both proximal and distal end of the ﬁber and works
+
+
+
+
+Fig. 1 Single-ended optical ﬁber imaging system for transmission matrix (TM) recovery. The object, which will produce an image X 2 CM ´ M is placed at
+the distal facet. Light with a ﬁeld of Ein 2 CM propagates from the proximal facet through the optical ﬁber, with the forward TM of the optical ﬁber deﬁned
+                                               2
+
+
+            M2 ´ M2
+                    at the wavelength, λ. A reﬂector stack with a three-layer structure is placed at the distal facet, producing a reﬂector matrix Rλ 2 CM ´ M
+                                                                                                                                                          2   2
+as Aλ 2 C
+at the wavelength λ. There are four different wavelengths used, where wavelengths λ1, λ2, and λ3 are used for characterization and λ4 for imaging. For each
+wavelength, light propagates through one or more layers of the stack and is partially reﬂected by metasurfaces at the interfaces between layers. This
+produces distinct reﬂector matrices at each wavelength, Rλ1::3 , which can be addressed using a tuneable laser. At wavelength λ4 light passes fully through
+the stack so that imaging can be performed. Faithful image reconstruction require correction for the TM of the reﬂector stack using pre-calibrated values at
+this wavelength14. Reﬂection matrices, Cλ 2 CM ´ M , can be measured at relevant wavelengths to recover the TM.
+                                                   2   2
+
+
+
+
+2                            COMMUNICATIONS PHYSICS | (2023)6:306 | https://doi.org/10.1038/s42005-023-01410-x | www.nature.com/commsphys
+COMMUNICATIONS PHYSICS | https://doi.org/10.1038/s42005-023-01410-x                                                                  ARTICLE
+
+                                      T                                       In this paper, we therefore present a method of implementing
+                                   λ1                 λ1
+                Cλ3 ¼    eðlog Aλ1 λ3 Þ Rλ3 eðlog Aλ1 λ3 Þ              ð4Þ    single-ended recovery of an optical ﬁber TM by solving Eqs.
+                                                                               (2)–(4) based on three reﬂection matrix measurements at three
+               λ1                                                              different wavelengths. Speciﬁcally, we present two different neural
+where eðlog Aλ1 λ2 Þ is the TM adjusted for a wavelength λ2.                   network architectures, fully-connected neural network (FCNN)
+   Currently, these equations are solved by using an iterative                 and convolutional U-net-based neural networks, and demonstrate
+approach which relies on optimization of the entire TM14. This                 the performance of both. As a necessary step, we account for the
+therefore scales in complexity with the square of the matrix                   global phase factor of the entire TM by developing a custom
+dimension, incurring signiﬁcant computational time, especially                 global phase insensitive loss function that avoids degeneracies
+for large matrices. In practice, the TM shows high sensitivity to              introduced by conventional loss functions such as mean-squared
+bending and temperature so in a practical usage scenario would                 error (MSE). We ﬁrst validate our model by recovering 64 × 64
+need to be measured very frequently and reconstructed imme-                    complex-valued ﬁber TMs through a simulated single-ended
+diately prior to imaging. Large computational times are therefore              optical ﬁber system (shown in Fig. 1) with ≤4% error for both
+not practical.                                                                 FCNN and convolutional U-net architectures. We then demon-
+   Considering this, there are several methods that have been                  strate image reconstruction through ﬁber based on recovered
+developed in order to reduce the computational time for ﬁber                   TMs for two different imaging modalities: wideﬁeld imaging,
+imaging. These methods typically exploit prior knowledge about                 achieving ≤9% error, and confocal imaging, achieving ≤5% error.
+the ﬁbers to improve or speed up TM reconstruction. For                        We highlight several advantages of this TM recovery approach
+example, Li et al.16 proposed a compressed sampling method                     compared to previous TM recovery methods. Firstly, once the
+based on the optical TM to reconstruct full-size TM of a multi-                model is trained (~100 h), it only requires ~1 s for reconstruction,
+mode ﬁber supporting 754 modes at compression ratios down to                   which is 4500 times faster than pre-existing iterative approaches.
+5% with good ﬁdelity. Similarly, look-up tables can be used with a             Secondly, the conventional method14 can only reconstruct square
+reﬂective beacon for high-speed TM estimation over an experi-                  TM cases, whereas this method is compatible with non-square-
+mentally sampled prior space12. Huang et al.17 retrieved the                   shaped TM with ≤8% error, useful for many practical cases where
+optical TM of a multimode ﬁber using the extended Kalman ﬁlter,                optical systems may have different mode bases at proximal and
+enabling faster reconstruction.                                                distal ends. Third, the requirements for the reﬂectors in terms of
+   Recently, there has been work on using deep learning                        matrix properties are related and then can have arbitrary dis-
+approaches, involving convolutional neural networks, to recon-                 tributions of eigenvalues.
+struct images via multimode ﬁbers both in transmission and
+reﬂection modes18–20. These methods have the advantage of
+being fast, and also learning and utilizing prior information about            Results
+the ﬁber properties and the objects being imaged. However, their               Simulated TM recovery. This TM recovery model was trained on a
+performance typically degrades signiﬁcantly under ﬁber pertur-                 simulated dataset comprising 900,000 sets of simulated reﬂection
+bation because they do not have access to reﬂection calibration                matrices, Cλ at 3 wavelengths, λ1 = 850 nm, λ2 = 852nm and
+measurements required to unambiguously resolve a TM. Further,                  λ3 = 854nm, as input and a complex-valued non-unitary TM at
+because such approaches seek to approximate the forward pro-                   wavelength λ1, Aλ1 as output. Performance was monitored during
+pagation of light and often only consider amplitude image                      training using 200,000 validation data that were not used in training.
+recovery, they often rely on classical mean-squared error loss                 Final performance ﬁgures for the model were evaluated using an
+functions for training.                                                        additional 100,000 data that were not part of the validation set.
+   In order to incorporate reﬂection calibration measurements                  Figure 2(a) shows the training and validation loss in training the
+following ﬁber perturbation, it may instead be advantageous to                 FCNN model over 2500 epochs using different loss functions,
+use AI approaches to reconstruct a TM rather than an image,                    namely conventional mean absolute error (MAE), and our global-
+though there has been relatively little work in this area. When                phase insensitive custom loss function (Eq. (11)). Our global-phase
+reconstructing a TM comprising complex numbers, a particular                   insensitive loss functions show a decreasing loss in both training
+type of degeneracy arises that is not well handled by conventional             (yellow line) and validation (purple line) in the ﬁrst 2000 epochs and
+AI loss functions: a global phase factor. In many physical pro-                convergence after 2500 epochs, whereas the MAE loss function
+blems, including the recovery of TMs for the purposes of image                 exhibits ﬂuctuating non-converging loss values for both training
+reconstruction and phase-hologram generation, global phase                     (blue line) and validation (red line). An example of a reconstructed
+factors are not relevant as they do not affect the perceived per-              TM predicted by the FCNN model at different epochs is shown inset
+formance of the system: it is the relative phase between pixels that           in Fig. 2a. It can be seen that the predicted TM approaches the target
+must be preserved. The relative phase between rows or columns                  TM from 300 epochs to 2500 epochs, enabled by the custom loss
+of ﬁber TMs or reﬂection matrices is typically preserved using a               function. Figure 2b compares the TM result predicted by our two
+reference beam e.g. interferometry21 or referencing to a ﬁber                  different neural network architectures using different loss functions.
+mode22. Global phase may have a physical interpretation related                Both FCNN and convolutional U-net-based neural networks cannot
+to the physical length of the ﬁber, but in practice it is often                recover TM when using the MAE loss function but are capable of
+arbitrary unless great care is taken. For example, in interfero-               recovering TM using the global phase insensitive loss function, with
+metric systems the global phase is likely to be arbitrary unless the           an average loss (metric deﬁned in Eq. (8)) of ≤4% over 100,000 test
+optical path lengths of the reference and sample arms are per-                 TMs. Compared to the previous iterative approach, which requires
+fectly matched, which is very challenging for multimode ﬁbers.                 nearly 10 hours to converge with an average loss of ≤0.5%, our
+Further, the global phase often drifts during practical                        method shows a larger ≤4% average loss, but images retain accep-
+experiments21, and approaches using phase-retrieval produce                    table visual quality of reconstructed images (shown in “Result”
+entirely arbitrary global phase values22. Therefore, in many                   section “Wideﬁeld image reconstruction based on recovered TM”).
+practical situations, conventional loss functions will convert                 Furthermore, we also evaluated the computational resource usage of
+arbitrary shifts in the global phase to large changes in loss, which           the two different neural network architectures as shown in Fig. 2c.
+can confound minimization algorithms used to ﬁt AI models and                  Training was implemented using Tensorﬂow 2.0 running on an
+cause overﬁtting.                                                              NVIDIA Tesla V100 GPU. Compared to FCNN, the convolutional
+
+COMMUNICATIONS PHYSICS | (2023)6:306 | https://doi.org/10.1038/s42005-023-01410-x | www.nature.com/commsphys                                       3
+ARTICLE                                                                   COMMUNICATIONS PHYSICS | https://doi.org/10.1038/s42005-023-01410-x
+
+
+
+
+Fig. 2 Simulated TMs recovered by training Neural Network (NN) models. a Training and validation loss tracking plot using MAE and custom loss
+function (Eq. (11)) of fully-connected neural network (FCNN) model. Blue and red line represent training and validation loss using mean absolute error
+(MAE) loss function. Yellow and purple line represent training and validation loss using our global-phase insensitve loss function. TM recovery results over
+different epochs are shown inset. b TM recovery results using two different neural network architectures (i.e. FCNN and convolutional U-net networks),
+with two different loss functions, namely MAE and custom loss function in Eq. (11). c Comparison between FCNN and convolutional U-net architecture in
+aspects of average loss, standard deviation, training time, prediction time, number of converging epochs and number of trainable parameters. In complex-
+valued colormap, hue represents phase and lightness/darkness represents amplitude.
+
+U-net shows signiﬁcant advantages in memory usage, requiring 1000              Figure 3 shows the image reconstruction results based on
+times fewer trainable parameters, and in convergence time, which is            recovered TM using FCNN and convolutional U-net networks. It
+reduced by 20%. However, it shows 0.7% larger average loss on the              can be seen that all three images can be successfully reconstructed
+test set. Both FCNN and convolutional U-net can recover TM at a                based on recovered TMs using both neural network models.
+loss ≤4% (standard deviation 0.44% and 0.56% respectively),                    Using the IMMAE (image MAE metric deﬁned in Eq. (9)) we
+with ~1s prediction time.                                                      achieved error ≤9% and using SSIM (structural similarity index
+                                                                               measure metric deﬁned in Eq. (10) we achieve similarity ≥83%.
+                                                                               Because of the superior error performance of the FCNN
+Wideﬁeld image reconstruction based on recovered TM. Next,                     approach, for the remainder of this work we choose this model to
+we examine a wideﬁeld imaging modality to evaluate the per-                    demonstrate proof-of-principle performance of neural network
+formance of recovered TMs at a fourth wavelength (the imaging                  TM recovery under a range of realistic scenarios. However, when
+wavelength), λ4 = 854.5 nm, where we assume a pixel basis at the               scaling to larger size TMs, the convolutional U-net may be more
+ﬁber output. We considered three example images denoted                        favorable due to fewer trainable parameters.
+x 2 C8 ´ 8 : an amplitude-only image with a ‘space invader’ pat-
+tern, a phase-only digit with a uniform amplitude and a random
+complex-valued image. Random noise was added to better                         Effect of ﬁber perturbation wideﬁeld image reconstruction. We
+simulate expected behavior in a real system (shown in Eq. (7)).                then evaluate the robustness of our TM recovery model by
+
+4                           COMMUNICATIONS PHYSICS | (2023)6:306 | https://doi.org/10.1038/s42005-023-01410-x | www.nature.com/commsphys
+COMMUNICATIONS PHYSICS | https://doi.org/10.1038/s42005-023-01410-x                                                                    ARTICLE
+
+
+
+
+Fig. 3 Wideﬁeld image reconstruction based on recovered transmission matrices (TMs) using fully-connected neural network (FCNN) and
+convolutional U-net networks. We considered three example images: an amplitude-only image with a `space invader' pattern, a phase-only digit with a
+uniform amplitude and a random complex-valued image. Two metrics are deﬁned to evaluate the image reconstruction performance, namely image mean
+absolute error, IMMAE (Eq. (9)) and structural similarity index measure, SSIM (Eq. (10)).In complex-valued colormap, hue represents phase and lightness/
+darkness represents amplitude.
+
+simulating the effect of the TM changing mid-way through ﬁber                  here for imaging. Figure 5b–d shows the confocal image results
+characterization. Speciﬁcally, we simulate a situation in which the            using FCNN model. It can be seen that all three types of confocal
+reﬂection matrices measured at the ﬁrst two wavelengths (C1 and                images can be successfully reconstructed based on recovered
+C2) are recorded using a ﬁxed TM, but the reﬂection matrix                     TMs, with IMMAE ≤5% and SSIM ≥90%. Also, it shows 3%
+measured at the third wavelength C3 is recorded initially using                points less image error and 4% points higher similarity between
+this same TM but the ﬁnal few columns are generated using a                    reconstructed and target confocal images compared to wideﬁeld
+different TM. Therefore, we simulated 10 sets of 64 × 64 reﬂection             imaging.
+matrices with ﬁve different perturbation rates indicating the
+numbers of columns swapped (2/64, 4/64, 8/64, 16/64, and 32/64).               Non-square TM recovery. We next examine the practical case of
+Figure 4 shows the results of recovering the TM based on these                 non-square TMs, e.g. where the desired representation at the
+perturbed measurements, and then using this perturbed TM esti-                 distal end of a ﬁber might be different from that used at the
+mate to perform wideﬁeld image reconstructions. This is repeated               proximal end and may have more elements. This might be the
+for different ﬁber perturbation rates based on our pre-trained                 case, for example, when measuring forward TMs to use to train
+TM recovery FCNN model. It can be seen that our TM recovery                    such a network. To recover a TM A 2 CMd ´ Mp , we require that
+model is compatible with optical ﬁbers with a small perturbation
+                                                                               the reﬂection matrix, C 2 CMp ´ Mp and that the reﬂector matrix,
+rate (below 6%) with TM average loss ≤8% (standard deviation
+≤0.82%), IMMAE ≤19% and SSIM ≥76% but performance                              R 2 CMd ´ Md . Mp and Md represent the number of elements used
+degrades above this.                                                           for the basis representation at the proximal and distal ends of the
+                                                                               ﬁber respectively. Figure 6 shows one example of recovered non-
+                                                                               square-shaped TM 2 C6 ´ 12 using FCNN, with the average loss of
+Confocal image reconstruction based on recovered TM. Many                      3.96% (standard deviation 0.38%). ‘Wide’ TMs (with Md < Mp)
+ﬁber imaging systems use a confocal imaging approach, rather                   may be over-constrained by larger dimension C producing stable
+than wideﬁeld, because of its superior resolution. We therefore                solutions, while ‘tall’ TMs (with Mp < Md) may be under-
+simulated confocal scanning imaging reconstruction through our                 constrained producing degenerate solutions.
+recovered TM. For this, we used a simulated LP basis based on a
+typical ﬁber proﬁle (see “Methods” section). We addressed                      Reﬂector matrix conditioning. Explicit conditions on the
+128 × 128 spot positions and found the average percentage of                   reﬂector matrices, R, namely having distinct eigenvalues, have
+power in the focus to be 48.5% using recovered TM, which                       been a requirement in previous approaches7, 14. Here, we test our
+compares favorably to that achieved using an identity matrix as                TM recovery FCNN model with different reﬂector matrix con-
+the TM (49.9%) as shown in Fig. 5a. Next, we reconstructed                     ditioning by varying the number of distinct eigenvalues, as shown
+confocal images of three target images, denoted x 2 C128 ´ 128 that            in Supplementary Figure 1. We examined the recovered TMs for
+contain the same pattern shown in “Result” section “Wideﬁeld                   3 conditionings of R: 1 distinct eigenvalue (unitary, all eigenva-
+image reconstruction based on recovered TM” by integrating total               lues the same), 2 distinct eigenvalues, and 6 distinct eigenvalues.
+reﬂected power for each spot position. We used λ4 = 845.5 nm                   The average recovery loss achieved is 5.02% (standard deviation
+
+COMMUNICATIONS PHYSICS | (2023)6:306 | https://doi.org/10.1038/s42005-023-01410-x | www.nature.com/commsphys                                          5
+ARTICLE                                                                 COMMUNICATIONS PHYSICS | https://doi.org/10.1038/s42005-023-01410-x
+
+
+
+
+Fig. 4 Effect of simulated perturbations of ﬁber transmission matrices (TMs) during reﬂection-mode characterization. Perturbations are simulated by
+swapping columns between two different TMs at wavelength λ3. Two metrics are deﬁned to evaluate the image reconstruction performance based on
+recovered TM using fully-connected neural network (FCNN), namely image mean absolute error, IMMAE (Eq. (9)) and structural similarity index measure,
+SSIM (Eq. (10)). a Estimated perturbed TM. b Error in estimated TM. c Image reconstruction of amplitude-only target (uniform phase) using estimated
+perturbed TM. d Image reconstruction of phase-only target (uniform amplitude) using estimated perturbed TM. e Image reconstruction of complex
+amplitude and phase target using estimated perturbed TM.In complex-valued colormap, hue represents phase and lightness/darkness represents
+amplitude.
+
+0.43%), 4.96% (standard deviation 0.41%), 3.88% (standard                    Validation with experimental TMs. Finally, to demonstrate
+deviation 0.37%) respectively, demonstrating that the recovery               applicability to practical systems we cross validated our model on
+process is compatible with various reﬂector matrices conditions.             experimentally measured TMs recorded under a representative
+                                                                             range of likely ﬁber conformations12. The graph of loss vs. epoch
+                                                                             for the different training steps used to adapt the model pre-
+Computational resource usage. As the dimension of recovered                  trained on simulated data is shown in Supplementary Figure 2.
+images increases, we expect an increase in the TM dimension thus             The model is ﬁrst re-trained from step 1 with additional inputs
+requiring more computational resources. Empirically measured                 using random matrices to avoid overﬁtting to the prior dis-
+computational resources are plotted in log-scale in Fig. 7a–c:               tribution of simulated matrices (step 2). We next continued
+minimum training data, minimum memory usage, and conver-                     training the model on a small subset of the experimental data to
+ging time respectively. All indicate a quadratic relationship to the         aid domain transferability (step 3). By creating ‘submatrices’ we
+image dimension M for both FCNN and convolutional U-net                      are effectively implementing a downsampling basis change and so
+models. For practical imaging applications we would desire at                expect some change in correlations betweens TM elements.
+least 32 × 32 image resolution, giving a 1024 × 1024 TM, which               However, by including random matrices in our training set we
+would require training with >10 million examples, leading to                 actively prevent the model from learning a strong prior dis-
+memory consumption >1.5TB for the FCNN. By comparison, the                   tribution over these correlations and thus overﬁtting.
+convolutional U-net would require only 1.1TB of memory con-                     The ﬁnal model achieves recovery of simulated TMs with an
+sumption. Compared to FCNN, convolutional U-net shows                        average loss of 3.38% (standard deviation 0.48%) and experi-
+potential advantages in using 25% fewer memory resources and                 mental matrices with 3.42% (standard deviation 0.57%), suggest-
+20% less training data within 15% less training time. Figure 7d              ing that it is applicable to realistic ﬁber TMs under various
+compares the prediction time using our neural network model                  conformations. An example of experimental TM used for the test
+with the conventional methods using iterative optimization                   at each step is shown inset in Supplementary Figure 2, where the
+approaches14, where our FCNN model shows less reconstruction                 predicted TM is getting closer to the target TM from step 1 to
+time (~1s vs. 1920s for a 12 × 12 TM).                                       step 3.
+
+
+6                          COMMUNICATIONS PHYSICS | (2023)6:306 | https://doi.org/10.1038/s42005-023-01410-x | www.nature.com/commsphys
+COMMUNICATIONS PHYSICS | https://doi.org/10.1038/s42005-023-01410-x                                                                     ARTICLE
+
+
+
+
+Fig. 5 Spot scanning and confocal image reconstruction based on recovered transmission matrices (TMs) using fully-connected neural network
+(FCNN) model. The spot and 2D full samples are generated using 128 × 128 targets. Power ratio (pr) is deﬁned to calculate the average percentage of
+power in the focus by scanning 128 × 128 approximate spot positions. Two metrics are deﬁned to evaluate the image reconstruction performance, namely
+image mean absolute error, IMMAE (Eq. (9)) and structural similarity index measure, SSIM (Eq. (10)). a Creation of a focussed spot in perfect scenario and
+band-limited scenario with 64 modes using both actual (target) and recovered TMs. b Image reconstruction using confocal scanning for amplitude-only
+image, (c) phase-only image and (d) random complex valued image.In complex-valued colormap, hue represents phase and lightness/darkness represents
+amplitude.
+
+
+
+
+Fig. 6 Non-square shaped transmission matrix (TM) 2 C6 ´ 12 recovered by our TM recovery model using fully-connected neural network (FCNN)
+architecture. a TM recovered by FCNN model. b Target TM. c Error between recovered and target TMs. In complex-valued colormap, hue represents
+phase and lightness/darkness represents amplitude.
+
+Discussion                                                                     networks for amplitude and phase recovery in purely real space
+We have demonstrated the successful reconstruction of forward                  and accepting relatively poor performance for phase recovery18.
+ﬁber TMs based on reﬂection-mode measurements at multiple                      Here, we present a loss function that is insensitive to this global
+wavelengths using a neural network-based approach encom-                       phase degeneracy and show a high degree of convergence com-
+passing two architectures: a fully-connected neural network and a              pared to conventional MAE metrics. We believe this metric could
+convolutional U-Net. Previous work applying neural networks to                 also ﬁnd applications in neural network-based computer-gener-
+ﬁbers has focussed on image reconstruction as the end goal, but                ated holography or phase retrieval.
+we instead focus on TM reconstruction. Such an approach is                        There are several major advantages to our neural network
+more ﬂexible as the inputs to the network are calibration mea-                 approach compared to previous iterative approaches14. First, the
+surements that reﬂect a ﬁber’s deformation state at any given time             prediction time is very fast (typically ~1s), over 4500x faster than
+– previous image reconstruction approaches have instead learned                the existing iterative approach, which makes this a feasible
+a static representation of the ﬁber TM encoded in the neural                   approach for future real-time imaging, Training the network is
+network weights. Using our approach, the recovered TM will be                  much slower, but this only need to be done once per ﬁber for a
+accurate up to the most recent calibration measurements and can                ﬁxed reﬂector as a one-off calibration step. Second, our approach
+be used for high-speed image recovery via conventional matrix                  shows robustness to the ﬁber TM changing part way through
+operations.                                                                    characterization measurements, as is likely to happen during real
+   One major challenge of recovering the TM is the presence of                 in vivo usage, and can tolerate up to 6% column swaps between
+degenerate global phase shift. Previous work on image recon-                   different reﬂection matrices. This performance could be further
+struction has addressed this problem by training separate                      improved by re-training the network with perturbed examples as
+
+COMMUNICATIONS PHYSICS | (2023)6:306 | https://doi.org/10.1038/s42005-023-01410-x | www.nature.com/commsphys                                            7
+ARTICLE                                                                 COMMUNICATIONS PHYSICS | https://doi.org/10.1038/s42005-023-01410-x
+
+
+
+
+Fig. 7 Empirically measured computational resources plotted in log-scale. a Minimum training data versus the number of image dimensions, plotting in
+log-scale. b Minimum memory usage versus the number of image dimensions, plotting in log-scale. c Converging time versus the number of image
+dimensions. d Prediction time of using our transmission matrix (TM) recovery model and conventional method, plotting in log-scale.
+
+input, allowing it to learn an ‘error correction’ strategy. Third, the       typically encountered in imaging applications e.g. 1024 × 1024
+approach can reconstruct non-square TMs. This is important                   would require over 1TB for training the recovery model. The
+because the sampling basis of the light on the proximal facet is             convolutional U-net architecture has much (×1000) fewer train-
+often the pixel basis of the camera but at the distal end it may be a        able parameters, which reduces memory usage somewhat,
+mode basis of the ﬁber (e.g. LP modes). The ﬁber may support                 although the large dimension of each input TM also has a large
+many fewer modes than the camera has pixels. Therefore, to                   inﬂuence on the memory usage. However, using convolutional
+optimize speed and imaging performance it is often desirable to              architectures may come at the expense of slightly increased error
+retrieve a TM in the mode basis of the ﬁber that can easily be               (a few percent) as we observed in our TM reconstruction results.
+addressed using our camera coordinates: hence a non-square TM.               One possible solution is to develop matrix compression techni-
+Finally, our recovery process is compatible with various reﬂector            ques such as auto-encoder models to represent matrices in a low-
+matrices conditions whereas in previous models the eigenvalues               dimensional latent space. Reducing batch size will also reduce
+are required to be distinct7,14. However, it is noted that eigen-            memory usage but can lead to greater ﬂuctuations and poorer
+values are unlikely to be identical in any experimental system due           convergence.
+to small mode-dependent power losses, but the removal of this                   We anticipate this neural network-based TM recovery model
+condition may increase robustness to noise.                                  will lead to machine-learning models for complex-valued data, for
+   Several trade-offs should be considered when using this approach.         example in holographic imaging and projection and phase
+The ﬁrst trade-off is the need for large amounts of experimental             retrieval, where both phase control and speed are required.
+transmission and reﬂection measurements to train the network. This
+can be addressed by augmenting experimental data with large                  Conclusions
+amount of simulated ﬁber data: we have previously found good                 Overall, our model for reconstructing 64 × 64 complex-valued
+agreement between simulated and experimental matrices14. To                  ﬁber TMs through a single-ended optical ﬁber system achieves
+implement these simulations, the reﬂector matrices would need to be          ≤4% error for both FCNN and convolutional U-net-based neural
+known in advance e.g. by performing TM measurements of a ﬁber,               network architectures. By re-training our FCNN model we also
+attaching a reﬂector, then measuring reﬂection matrix with minimal           show that it can reconstruct experimentally measured 64 × 64
+ﬁber perturbation. Alternatively, it may be possible to devise a             TMs with 3.42% error. Using our recovered TMs we demonstrate
+method of reliably manufacturing reﬂectors with consistent and               image reconstruction of complex objects in two imaging mod-
+highly reproducible properties. Our simulations assume limited ﬁber          alities: 8 × 8 pixel wideﬁeld imaging, achieving IMMAE ≤9% and
+bandwidth to avoid degeneracies arising from matrix logarithms, but          SSIM ≥83%, and confocal scanning, achieving 48.5% power
+this bandwidth could be extended using a non-linear model of the             focused in the spot and ≤5% IMMAE and ≥90% SSIM.
+ﬁber TM over a much broader wavelength range15. This joint
+simulation-experiment approach borrows ideas from data augmen-
+tation and domain transfer23–25. The use of adaptive loss functions,         Methods
+such as in generative-adversarial networks, may further enable               Simulated data generation. We present a TM recovery method
+convergence using relatively small experimental datasets, or else help       that uses neural networks, instead of using iterative approaches14,
+to generate further training data. In these latter scenarios it could be     to solve the Eqs. (2)–(4). Figure 8 shows the schematic of this TM
+envisioned that the reﬂector need not be characterized in advanced           recovery model. Speciﬁcally, we ﬁrst simulated N optical ﬁber
+                                                                             TMs, Aλ1 2 CM ´ M , at a wavelength of λ1 as the ground truth.
+                                                                                              2   2
+and can be inferred from a small number of experimental
+measurements.                                                                Here we use M = 8 and λ1 = 850 nm. Our simulation model aims
+   The second key trade-off is that the training process is very             to recreate typical properties found in practical ﬁber TMs. First,
+memory-intensive for dealing with large sizes of TM that are                 we assume that TMs are sparse in some commonly used basis e.g.
+
+8                          COMMUNICATIONS PHYSICS | (2023)6:306 | https://doi.org/10.1038/s42005-023-01410-x | www.nature.com/commsphys
+COMMUNICATIONS PHYSICS | https://doi.org/10.1038/s42005-023-01410-x                                                                         ARTICLE
+
+
+
+
+Fig. 8 Schematic of transmission matrix (TM) recovery model. This contains (a) data generation, (b) data pre-processing, and (c) model training. N pairs
+of TM are ﬁrstly simulated as the ground truth. λ1, λ2, and λ3 represent three different wavelengths (in our case, 850 nm, 852 nm and 854 nm). The input of
+the model is all real-valued matrices concatenated with reﬂection matrices at three different wavelengths. L represents custom loss function and w
+represents the weight updated by the optimizer.
+
+LP modes for multimode ﬁbers or pixel basis for multicore                         Finally, we combine the TMs and reﬂector matrices to generate
+ﬁbers26. Second, we assume TMs can be arranged such that the                   N sets of complex-valued reﬂection matrices Cλ1 2 C64 ´ 64 ,
+majority of power intensity lies along the main diagonal with                  Cλ2 2 C64 ´ 64 , and Cλ3 2 C64 ´ 64 at three different wavelengths
+additional power spread along sub-diagonals, which is also typi-
+cally observed when using bases closely matched to the ﬁber                    λ1 = 850nm, λ2 = 852nm and λ3 = 854nm.
+eigenbasis27. Third, we assume that realistic TMs are slightly non-               To feed this data to our neural network, which only accepts real
+unitary, with mode-dependent loss values (i.e. condition num-                  numbers, we convert inputs and outputs from complex to real-
+bers) in the range of 3-526,27. To meet these assumptions, we                  valued data. A 2 × 2 complex-valued matrix can be represented by
+generate a uniformly distributed random tri-diagonal matrix,                   a 4 × 4 real-valued matrix as follows29:
+                                                                                                                  2                  3
+B 2 C64 ´ 64 , which has non-zero elements only at the main                                                         a b c d
+                                                                                                             6
+diagonal, subdiagonal and superdiagonal. We then compute the                                  a þ bi c þ di       6b a d          c 77
+left singular matrix U 2 C64 ´ 64 and right singular matrix V 2                                               7!6                    7         ð6Þ
+                                                                                               e þ fi g þ hi      4 e f g h 5
+C64 ´ 64 via singular value decomposition (SVD). We then apply a
+new singular value distribution via a matrix Snew 2 R64 ´ 64 , a                                                       f     e    h     g
+diagonal matrix that contains random values along its diagonal                 where, ↦ indicates an isomorphism.
+ranging from 0.5 to 2.5 to simulate our expected TM. We then                      Finally, the input of the model, three Cλ 2 C128 ´ 128 at different
+construct the TM at λ1 as:                                                     wavelengths are normalized using in the range from -1 and 1.
+                                                                               Each set of 3 reﬂection matrices, Cλ1::3 represents a single input to
+                         Aλ1 ¼ U  Snew  VT                            ð5Þ    our neural network model. We split the N data into training,
+                                                                               validation, and test sets with an 8:2:1 ratio. The validation set is
+Next, we apply Eqs. (2)–(4) to simulate corresponding TMs, Aλ1                 expected to provide unbiased evaluations and stopping criteria on
+and Aλ1 at wavelengths λ2 = 852 nm and λ3 = 854 nm. Here, we                   unseen data, and test set aims to examine the generalization
+                                                                               performance of the model on unseen data. Test set is independent
+use wavelengths λ1 = 850nm, λ2 = 852nm, and λ3 = 854nm as                      of the validation set and contains unseen data that is not used
+physically realistic values within the TM bandwidth of a typical               during training process. The model is trained with the ADAM
+endoscope length ﬁber (~2 m)14.                                                optimizer using our custom-deﬁned loss function. Python was
+  Following this, we simulate reﬂectors on the ﬁber distal tip by              used for model training and MATLAB was used for data pre-
+generating three complex-valued matrices with complex uniform                  processing and post-processing because of its ease of use for
+randomly distributed elements (-1 to 1 and -i to i). These three               complex matrix computations.
+matrices then form our reﬂector matrices, Rλ1 2 CM ´ M ,
+                                                            2   2
+
+
+
+Rλ2 2 CM ´ M , and Rλ3 2 CM ´ M at wavelengths λ1, λ2 and λ3
+           2    2                  2    2
+                                                                               Imaging modalities. We validate our system via two commonly
+respectively. By generating reﬂectors in this way we ensure with               used ﬁber imaging modalities: wide-ﬁeld and confocal scanning.
+high probability, according to random matrix theory, that the                  For wide-ﬁeld imaging we assume a pixel basis at the ﬁber distal
+                                                                                                                                   2
+eigenvalues are distinct28.                                                    end, and that a ground-truth complex image X 2 CM passes via
+
+COMMUNICATIONS PHYSICS | (2023)6:306 | https://doi.org/10.1038/s42005-023-01410-x | www.nature.com/commsphys                                             9
+ARTICLE                                                                   COMMUNICATIONS PHYSICS | https://doi.org/10.1038/s42005-023-01410-x
+
+
+the simulated optical ﬁber ground-truth TM at a fourth wave-                   where, A^ t is the recovered TM, At is the target TM, eiϕc is the
+length λ4 = 854.5 nm. We then use the recovered TM at a fourth                 global phase normalization term, 4 M2 is the total number of TM
+wavelength λ4 = 854.5 nm to estimate original image and com-                   elements, and Ntest is the number of data used for testing.
+pare this to the ground-truth. For simplicity, we assume the                      To gauge the accuracy of wideﬁeld reconstructed image based
+object is located at the distal ﬁber facet with no loss coupling into          on the recovered TM, we deﬁne two metrics, namely the image
+and out of the ﬁber, and we neglect the loss in transferring                   MAE (IMMAE) and complex-valued based structural similarity
+through the reﬂector stack but consider random Gaussian noise                  index measure (SSIM) of each reconstructed image:
+to better simulate expected behavior in a real system. Theoreti-                                                              2
+                                              ^ j 2 CM can be cal-
+                                                        2
+                                                                                                      ^ j ; Xj Þ ¼     1 M ^
+cally, the reconstructed wideﬁeld image, X                                                     IMMAE ðX                     ∑ jX  Xj eiϕc j    ð9Þ
+culated by:                                                                                                            M 2 j¼1 j
+                                      1
+                             ^ λ T Þ ðAλ T Xj þ ZÞ
+                      ^ j ¼ ðA
+                      X                                                 ð7Þ                                               ^  iϕc
+                                                                                                                          2
+                                                                                                                  2j ∑M
+                                                                                                                      j¼1 Xj Xj e j þ K
+                                4       4
+                                                                                                 ^ j ; Xj Þ ¼
+                                                                                           SSIM ðX                                             ð10Þ
+                                                                                                                      ^   2
+                                                                                                                   2              2
+where, Z is random Gaussian noise with a power of 2% of the                                                     ∑M            M
+                                                                                                                 j¼1 jXj j þ ∑j¼1 jXj j þ K
+                                                                                                                                       2
+target signal. X^ j is the reconstructed image, Xj is the target image,
+^
+Aλ4 and Aλ4 are the recovered TM and target TM at wavelength                   where, M2 is the total number of pixels of image Xj, Xj  is the
+λ4 respectively.                                                               complex conjugate of Xj, K = 0.03 is a positive constant to
+   For confocal imaging, which is commonly used in ﬁber                        improve the robustness when the local signal to noise ratios are
+imaging30, we assume an LP mode basis at the ﬁber output, which                low. These two metrics can also be extended to evaluate the
+is a realistic and widely used ﬁber basis31. To implement this, we             performance of recovered confocal images.
+                                                                                 In the confocal case, we compare recovered images Y ^ against
+ﬁrst simulated a multimode ﬁber with a core radius of 30 μm,
+length of 1.5 m and a numerical aperture (NA) of 0.24 and used                 the confocal imaging scenario with an identity TM, Y, using the
+64 of the available modes as our basis for creating a spot to be               two metrics (IMMAE and SSIM) introduced in Eqs. (9)–(10).
+scanned. We used our recovered TM to estimate the required                     This aims to do a fair comparison considering the effect of
+proximal ﬁeld to create a spot then examined the expected spot                 conversion between ﬁber mode basis and pixel basis.
+by forward propagating via the ground truth TM. We next
+scanned 128 × 128 approximate spot positions and found the                     Network architectures. We deﬁned two neural network models: a
+average percentage of power within the FWHM of the spot. Using                 fully-connected neural network (FCNN) and convolution U-net-
+this approach we reconstructed confocal images of three target                 based neural network as shown in Fig. 9. The FCNN is a ten-layer
+images, denoted x 2 C128 ´ 128 that contain the same pattern                   densely connected neural network (eight hidden layers), includ-
+shown in “Result” section “Wideﬁeld image reconstruction based                 ing 32,768 neurons in ﬁrst and last hidden layers and 8192
+on recovered TM” by integrating total reﬂected power for each                  neurons in other layers, all with Leaky ReLU activation function.
+spot position.                                                                 Figure 9 shows the FCNN architecture, where reﬂection matrices
+                                                                               Cλ1 2 R128 ´ 128 , Cλ2 2 R128 ´ 128 , Cλ3 2 R128 ´ 128 are ﬂattened
+Metrics. We next deﬁne loss metrics to compare the complex                     into 1D arrays and then concatenated as the input of the model
+overlap integral between the target and recovered results. How-                (with the size of 49,152 × 1) and TM Aλ1 2 R128 ´ 128 , ﬂattened
+ever, due to the degenerate global phase factor, this complex                  into 1D array as the output (with the size of 16,384 × 1). Batch
+overlap integral is multi-valued. Therefore, the loss metrics                  normalization layers were deﬁned between every dense layer and
+deﬁned here ﬁrst normalize to correct for the global phase term                dropout layers at the rate of 0.2 were deﬁned after the ﬁrst two
+(see Methods Section Global phase insentive loss function) before              dense layers. Also two skip connections were developed in order
+calculating the complex correlation. This is an essential step to              to prevent the model overﬁtting. The model was trained itera-
+gauge the accuracy both for TM recovery and image recon-                       tively with the global phase-insensitive custom loss function used.
+struction in wideﬁeld and confocal modalities.                                 The training dataset for recovering 64 × 64 TM consisted of
+   To gauge the accuracy of our TM recovery we deﬁne an                        500,000 matrices and the model was run for 2500 epochs, taking
+average loss metric by calculating the average mean absolute error             182.5 hours using Tensorﬂow 2.0 running on a NVIDIA Tesla
+(MAE) of each validated TM in the test data:                                   V100 GPU. The Adam optimizer was used with a learning rate of
+                                                    2                          0.004 in a decay rate of 1e−4.
+                   ^ t ; At Þ ¼    1      1 N test 4M ^
+     average loss ðA                    ´      ∑ ∑ jA  At eiϕc j       ð8Þ       Next, we developed a U-net-based model that used encoder-
+                                  N test 4M 2 n¼1 t¼1 t                        decoder architecture, including seven Conv2D and DeConv2D
+
+
+
+
+Fig. 9 Architectures of two different neural network models used for TM recovery. a Fully-connected neural network, (b) Convolutional U-net.
+
+10                           COMMUNICATIONS PHYSICS | (2023)6:306 | https://doi.org/10.1038/s42005-023-01410-x | www.nature.com/commsphys
+COMMUNICATIONS PHYSICS | https://doi.org/10.1038/s42005-023-01410-x                                                                                 ARTICLE
+
+layers respectively and two MaxPooling and UpSampling layers                   compared to that calculated by MAE. We then compared the
+respectively with LeakyRelu activation function in each layer.                 absolute values of the complex error calculated by MAE (green
+Figure 9 shows this architecture, where reﬂection matrices                     bar) and our customized global phase insensitive loss function
+Cλ1 2 R128 ´ 128 , Cλ2 2 R128 ´ 128 , Cλ3 2 R128 ´ 128 are deﬁned in           (blue bar) respectively over 100,000 pairs of predicted and desired
+three channels as the input of the model (with the size of                     TM as shown in Supplementary Fig. 3g. The error using the
+128 × 128 × 3) and TM Aλ1 2 R128 ´ 128 , as the output (with the size          custom loss function is more than two times smaller than that of
+                                                                               the conventional loss function (MAE).
+of 128 × 128 × 1). Batch normalization layers were deﬁned between
+every layer and dropout layers at the rate of 0.2 were deﬁned after
+the second and last second Conv layers. Also three skip connections            Experimental measurement and updated model setup. The
+were developed in order to prevent the model being overﬁtted. The              optical layout of our experimental setup is provided in ref. 12.
+model was trained iteratively with the global phase insensitive                Measuring the TM, treated as a linear operator, involves input
+custom loss function deﬁned. Also, 2200 epochs were used for                   modulation and output recovery. To achieve input modulation, the
+training 400,000 training datasets using 143 h. The Adam optimizer             incident light was collimated into MMF by an objective lens and a
+was used with a learning rate of 0.004 in a decay rate of 1e-4.                4f conﬁguration after reﬂecting from digital micro-mirror device
+                                                                               (DMD). In our speciﬁc case, the input ﬁelds are implemented using
+                                                                               the Hadamard basis, providing an orthogonal set of modulated
+Global phase insensitive loss function. Widely used conventional               inputs. For the complex output recovery, images of the output facet
+loss functions such as mean absolute error (MAE) or mean squared               of the ﬁber are captured using a movable calibration module. The
+error (MSE) calculate the absolute difference between predicted                light from the multimode ﬁber (MMF) is combined with the
+and target output values. However, there is a class of problems                reference signal using a beam splitter. The reference light is directed
+whose solutions trained by deep learning models are degenerate                 to the camera through a single-mode ﬁber, and then the off-axis
+within a global phase factor, but whose relative phase between                 holography is recorded by CCD camera after magnifying by a
+pixels must be preserved. This class includes problems where                   microscope objective. By employing this optical layout, we are able
+complex TMs are reconstructed and relative phase, but not global               to accurately measure the TM and gain insights into the propa-
+phase, could extend to phase-hologram generation algorithms                    gation characteristics of light through the MMF. Using this
+where replay-ﬁeld phase is relavant32. This is depicted visually in            approach, we measured experimental TMs for 164 different
+Supplementary Fig. 3a, which shows one example of a pair of                    bending conformations and selected 64 rows and 64 columns of the
+predicted and target matrices with complex entries depicted as                 raw measurements to create suitably sized matrices for training our
+vectors. Supplementary Fig. 3b shows the complex error between                 model. TMs are measured at a wavelength of 488 nm and we use
+these two matrices when using MAE as the loss function. Due to                 these as our base Aλ1 at wavelength λ1. We then scale this matrix to
+the global phase shift, we observe that the vectors have large
+magnitudes, which will lead to an overall very large MAE when                  λ2−3 using the method in Eqs. (3)–(4), which has been validated
+their magnitudes are summed. In the limiting case (e.g. when the               previously on multi-wavelength TM datasets14.
+phase shift is of π) where the predicted and target matrices are                  For a small size matrix (8 × 8) we ﬁnd that the model trained
+identical, this global phase shift can result in a normalized MAE of           on simulation data is sufﬁcient to reconstruct cropped 8 × 8
+100% when the true value should be 0%. To avoid this problem, we               experimental matrices. However, for the larger 64 × 64 matrices,
+propose a custom loss function termed a ‘global phase insensitive’             the model pre-trained on simulated data is prone to overﬁtting as
+loss function that normalizes for this global phase factor:                    it tends to also learn the prior distribution of TMs, and the
+                                                                             subsequent loss is around 9.24% (standard deviation 0.78%). This
+                     4M 2               
+       b                   b                     bt ðwÞÞ  α
+                                       iϕ TrðAt H A                            learning of a prior can be advantageous in some cases where prior
+    LðAt ðwÞ; At Þ ¼ ∑ At ðwÞ  At e                       þ 2 kwk
+                                                                    2 ð11Þ     information is essential to resolve degeneracies, but to avoid that
+                     t¼1
+                                                                               here we next re-trained the model with an augmented dataset
+where, Abt ðwÞ 2 CM ´ M and At 2 CM ´ M represent predicted
+                       2   2                  2   2
+                                                                               containing 600,000 additional random matrices with elements
+and target output value with regards to weight, w, respectively, ∑             drawn from complex uniform distribution. This reduced loss to
+represents summation over all matrix elements, ϕ represents the                an average value of around 5.07% (standard deviation of 0.67%),
+argument function for a complex number input. We add an ℓ2                     but a degree of overﬁtting is still present and so tweaked the
+regularization term to encourage generalization of the model with              model by continuing the training on 100 experimental TM,
+regularization parameter, α = 10−4. This formula implicitly                    keeping 64 aside for validation and testing. Visually, these
+weights the phase contributions by the product of magnitudes of                experimental TMs are structured differently to our simulated TM
+the respective elements in Abt ðwÞ and At, which upon convergence              due to their use of a different basis. However, the training on
+will approximately equal the squared magnitude of the target.                  random matrices seems to encourage generalization to different
+   The rationale for this is that when the optimization algorithm              matrix structures.
+approaches a minimum, the remaining error for each complex
+element will be entirely due to aleatoric uncertainty, e.g. a
+circularly symmetric zero-mean complex Gaussian distribution33.                Data availability
+                                                                               The data presented in this study are available from the following source: https://doi.org/
+To estimate the correction factor, the element-wise complex                    10.17639/nott.7334.
+errors can be summed, as shown in Supplementary Fig. 3c. This
+will produce an overall complex factor that has the desired global
+phase shift, shown in Supplementary Fig. 3d. The predicted
+output value can be corrected by multiplying by this phase factor              Code availability
+                                                                               The code for this study is available from the following source: https://doi.org/10.17639/
+as shown in Supplementary Fig. 3e, the result of which is then                 nott.7334.
+used to compute further parameter updates in the gradient
+descent algorithm. It can be seen that the complex error in                    Received: 30 March 2023; Accepted: 3 October 2023;
+Supplementary Fig. 3f between the predicted and target output
+value is reduced to a minimum after removing the phase factor
+
+
+COMMUNICATIONS PHYSICS | (2023)6:306 | https://doi.org/10.1038/s42005-023-01410-x | www.nature.com/commsphys                                                         11
+ARTICLE                                                                              COMMUNICATIONS PHYSICS | https://doi.org/10.1038/s42005-023-01410-x
+
+
+References                                                                                 26. Gordon, G. S., Mouthaan, R., Wilkinson, T. D. & Bohndiek, S. E. Coherent
+1.    UK, C. R. Boston Scientiﬁc, Portfolio-group. https://www.bostonscientiﬁc.com/            imaging through multicore ﬁbres with applications in endoscopy. J. Lightwave
+      content/dam/bostonscientiﬁc/endo/portfolio-group/spyglass/spyglass_detail_               Technol. 37, 5733–5745 (2019).
+      brochure.pdf.                                                                        27. Carpenter, J., Eggleton, B. J. & Schröder, J. 110x110 optical mode transfer
+2.    Lee, C. M., Engelbrecht, C. J., Soper, T. D., Helmchen, F. & Seibel, E. J.               matrix inversion. Opt. Express 22, 96–101 (2014).
+      Scanning ﬁber endoscopy with highly ﬂexible, 1 mm catheterscopes for wide-           28. Arnold, L. On wigner’s semicircle law for the eigenvalues of random matrices.
+      ﬁeld, full-color imaging. J. Biophoton. 3, 385–407 (2010).                               Z. Wahrscheinlichkeitstheorie verwandte Geb. 19, 191–198 (1971).
+3.    Untracht, G. R., Karnowski, K. & Sampson, D. D. Imaging the small with the           29. Hile, G. N. & Lounesto, P. Matrix representations of clifford algebras. Linear
+      small: prospects for photonics in micro-endomicroscopy for minimally                     Algebra Appl. 128, 51–63 (1990).
+      invasive cellular-resolution bioimaging. APL Photon. 6, 060901 (2021).               30. Loterie, D. et al. Digital confocal microscopy through a multimode ﬁber. Opt.
+4.    Hwang, K. et al. Handheld endomicroscope using a ﬁber-optic harmonograph                 Express 23, 23845 (2015).
+      enables real-time and in vivo confocal imaging of living cell morphology and         31. Plöschner, M., Tyc, T. & Čižmár, T. Seeing through chaos in multimode ﬁbres.
+      capillary perfusion. Microsyst. Nanoeng. 6, 72 (2020).                                   Nat. Photon. 9, 529–535 (2015).
+5.    Turtaev, S. et al. High-ﬁdelity multimode ﬁbre-based endoscopy for deep              32. Zheng, Y. & Gordon, G. AI and Optical Data Sciences IV, vol. 12438, 288–293
+      brain in vivo imaging. Light Sci. Appl. 7, 1–8 (2018).                                   (SPIE, 2023).
+6.    Psaltis, D. & Moser, C. Imaging with multimode ﬁbers. Opt. Photon. News 27,          33. Bhatt, D. Variational Aleatoric Uncertainty Calibration In Neural Regression
+      24 (2016).                                                                               (2021).
+7.    Gu, R. Y., Mahalati, R. N. & Kahn, J. M. Design of ﬂexible multi-mode ﬁber
+      endoscope. Opt. Express 23, 26905 (2015).
+8.    Li, S., Horsley, S. A., Tyc, T., Čižmár, T. & Phillips, D. B. Memory effect          Acknowledgements
+      assisted imaging through multimode optical ﬁbres. Nat. Commun. 12, 3751              The authors acknowledge support from a UKRI Future Leaders Fellowship (MR/
+      (2021).                                                                              T041951/1) and an EPSRC Ph.D. studentship.
+9.    Li, A. et al. Focus scanning with feedback-control for ﬁber-optic nonlinear
+      endomicroscopy. Biomed. Opt. Express 8, 2519–2527 (2017).                            Author contributions
+10.   Weiss, U. & Katz, O. Two-photon lensless micro-endoscopy with in-situ                Y.Z.: idea conception, code implementation, result analysis, and manuscript writing.
+      wavefront correction. Opt. Express 26, 28808–28817 (2018).                           T.W.: code implementation for confocal imaging. W.Z. and Q.Y.: collection of experi-
+11.   Farahi, S., Ziegler, D., Papadopoulos, I. N., Psaltis, D. & Moser, C. Dynamic        mental data and manuscript writing. G.S.D.G.: idea conception, project supervision, and
+      bending compensation while focusing through a multimode ﬁber. Opt. Express           manuscript writing.
+      21, 22504–22514 (2013).
+12.   Wen, Z. et al. Single multimode ﬁbre for in vivo light-ﬁeld-encoded
+      endoscopic imaging. Nat. Photon. 17, 679–687 (2023).                                 Competing interests
+13.   Chen, H., Fontaine, N. K., Ryf, R., Neilson, D. T. & Winzer, P. Remote spatio-       The authors declare no competing interests.
+      temporal focusing over multimode ﬁber enabled by single-ended channel
+      estimation. IEEE J. Sel. Top. Quant. Electron. 26, 1–9 (2020).
+14.   Gordon, G. S. et al. Characterizing optical ﬁber transmission matrices using
+                                                                                           Additional information
+                                                                                           Supplementary information The online version contains supplementary material
+      metasurface reﬂector stacks for lensless imaging without distal access. Phys.
+                                                                                           available at https://doi.org/10.1038/s42005-023-01410-x.
+      Rev. X 9, 041050 (2019).
+15.   Lee, S.-Y., Parot, V. J., Bouma, B. E. & Villiger, M. Efﬁcient dispersion
+                                                                                           Correspondence and requests for materials should be addressed to George S. D. Gordon.
+      modeling in optical multimode ﬁber. Light Sci. Appl. 12, 31 (2023).
+16.   Li, S. et al. Compressively sampling the optical transmission matrix of a
+                                                                                           Peer review information Communications Physics thanks the anonymous reviewers for
+      multimode ﬁbre. Light Sci. Appl. 10, 88 (2021).
+                                                                                           their contribution to the peer review of this work.
+17.   Huang, G., Wu, D., Luo, J., Huang, Y. & Shen, Y. Retrieving the optical
+      transmission matrix of a multimode ﬁber using the extended kalman ﬁlter.
+                                                                                           Reprints and permission information is available at http://www.nature.com/reprints
+      Opt. Express 28, 9487 (2020).
+18.   Rahmani, B., Loterie, D., Konstantinou, G., Psaltis, D. & Moser, C. Multimode        Publisher’s note Springer Nature remains neutral with regard to jurisdictional claims in
+      optical ﬁber transmission with a deep learning network. Light Sci. Appl. 7, 69       published maps and institutional afﬁliations.
+      (2018).
+19.   Liu, Y. et al. Single-shot wide-ﬁeld imaging in reﬂection by using a single
+      multimode ﬁber. Appl. Phys. Lett. 122, 063701 (2023).
+20.   Fan, P. et al. Deep learning enabled scalable calibration of a dynamically                             Open Access This article is licensed under a Creative Commons
+      deformed multimode ﬁber. Adv. Photon. Res. 3, 2100304 (2022).                                          Attribution 4.0 International License, which permits use, sharing,
+21.   Mouthaan, R., Christopher, P. J., Gordon, G. S., Wilkinson, T. D. & Euser, T.        adaptation, distribution and reproduction in any medium or format, as long as you give
+      G. Robust correction of interferometer phase drift in transmission matrix            appropriate credit to the original author(s) and the source, provide a link to the Creative
+      measurements. Appl. Opt. 61, 4315–4321 (2022).                                       Commons licence, and indicate if changes were made. The images or other third party
+22.   Gordon, G. S. et al. Full-ﬁeld quantitative phase and polarisation-resolved          material in this article are included in the article’s Creative Commons licence, unless
+      imaging through an optical ﬁbre bundle. Opt. Express 27, 23929–23947 (2019).         indicated otherwise in a credit line to the material. If material is not included in the
+23.   Wirkert, S. J. et al. Physiological parameter estimation from multispectral images   article’s Creative Commons licence and your intended use is not permitted by statutory
+      unleashed. In Medical Image Computing and Computer Assisted Intervention-            regulation or exceeds the permitted use, you will need to obtain permission directly from
+      MICCAI 2017: 20th International Conference, Quebec City, QC, Canada,                 the copyright holder. To view a copy of this licence, visit http://creativecommons.org/
+      September 11-13, 2017, Proceedings, Part III 20, 134–141 (Springer, 2017).           licenses/by/4.0/.
+24.   Osman, A., Crowley, J. & Gordon, G. D. Training generative adversarial
+      networks for optical property mapping using synthetic image data. Biomed.
+      Opt. Express 13, 5171–5186 (2022).                                                   © The Author(s) 2023
+25.   Shorten, C. & Khoshgoftaar, T. M. A survey on image data augmentation for
+      deep learning. J. Big Data 6, 1–48 (2019).
+
+
+
+
+12                               COMMUNICATIONS PHYSICS | (2023)6:306 | https://doi.org/10.1038/s42005-023-01410-x | www.nature.com/commsphys
+

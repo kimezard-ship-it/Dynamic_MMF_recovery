@@ -1,0 +1,959 @@
+2026-04-11 17:17:13,492 - pyMMF.core [DEBUG  ]  Debug mode ON.
+2026-04-11 17:17:13,492 - pyMMF.solv [INFO   ]  Searching for modes with beta_min=9.005143952270313, beta_max=9.1106186954104
+2026-04-11 17:17:13,499 - pyMMF.solv [INFO   ]  Found 12 radial mode(s) for m=0
+2026-04-11 17:17:13,500 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:13,502 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.10184884881242251 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,503 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,503 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,506 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.10184884881242251 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,507 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,507 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,509 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.10184884881242251 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,509 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,510 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,512 - pyMMF.solv [ERROR  ]  Field limit -0.009110890748474638 at the founded beta=0.1018488488124224 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,513 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,514 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.16a
+2026-04-11 17:17:13,516 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:13,517 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.09496935788102656 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,518 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,519 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,520 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.09496935788102656 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,521 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,521 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,522 - pyMMF.solv [ERROR  ]  Field limit 0.2621467233681616 at the founded beta=0.09496935788102653 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,523 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,523 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,525 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:13,525 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.08895264339810643 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,527 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,528 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,531 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.08895264339810643 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,533 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,533 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,534 - pyMMF.solv [ERROR  ]  Field limit -0.0348830015036972 at the founded beta=0.0889526433981062 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,536 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,538 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,541 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:13,542 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.08415320291823516 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,543 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,544 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,546 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.08415320291823516 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,547 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,548 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,549 - pyMMF.solv [ERROR  ]  Field limit 0.009141711228515264 at the founded beta=0.08415320291823492 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,550 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,550 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,553 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:13,553 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.07980340810576858 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,554 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,555 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,556 - pyMMF.solv [ERROR  ]  Field limit -0.4755924484392169 at the founded beta=0.07980340810576858 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,558 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,559 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,559 - pyMMF.solv [ERROR  ]  Field limit -0.0019537529489180435 at the founded beta=0.0798034081057686 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,560 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,562 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,564 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:13,565 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.07394171867845009 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,565 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,567 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,568 - pyMMF.solv [ERROR  ]  Field limit -0.024587131452786216 at the founded beta=0.07394171867845029 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,569 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,570 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,572 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:17:13,573 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.06650163331587333 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,573 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,574 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,574 - pyMMF.solv [ERROR  ]  Field limit 0.0024523937836477853 at the founded beta=0.06650163331587335 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,576 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,577 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,578 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:17:13,579 - pyMMF.solv [ERROR  ]  Field limit 0.71711315451001 at the founded beta=0.05765685610373422 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,580 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,581 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,584 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 9
+2026-04-11 17:17:13,586 - pyMMF.solv [ERROR  ]  Field limit 0.006215089194394382 at the founded beta=0.04745950733902419 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,586 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,587 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,588 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 10
+2026-04-11 17:17:13,590 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 11
+2026-04-11 17:17:13,591 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 12
+2026-04-11 17:17:13,598 - pyMMF.solv [INFO   ]  Found 12 radial mode(s) for m=1
+2026-04-11 17:17:13,599 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:13,600 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.09774507281297604 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,600 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,602 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,602 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.09774507281297604 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,603 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,603 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,606 - pyMMF.solv [ERROR  ]  Field limit -0.26604557965233977 at the founded beta=0.09774507281297606 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,606 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,607 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,609 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:13,610 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.09074830062178471 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,611 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,611 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,612 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.09074830062178471 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,613 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,614 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,617 - pyMMF.solv [ERROR  ]  Field limit 0.07680334260520452 at the founded beta=0.0907483006217847 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,617 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,618 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,621 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:13,623 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.08474053687298655 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,624 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,625 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,626 - pyMMF.solv [ERROR  ]  Field limit 0.707039666937048 at the founded beta=0.08474053687298669 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,627 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,628 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,630 - pyMMF.solv [ERROR  ]  Field limit 0.002609392359581509 at the founded beta=0.08474053687298667 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,630 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,632 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,634 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:13,635 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.07955132047416286 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,635 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,636 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,638 - pyMMF.solv [ERROR  ]  Field limit -0.8163077025757277 at the founded beta=0.07955132047416297 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,638 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,640 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,642 - pyMMF.solv [ERROR  ]  Field limit -0.003370975203922389 at the founded beta=0.07955132047416301 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,642 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,643 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,647 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:13,649 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.07371020589345009 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,650 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,651 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,654 - pyMMF.solv [ERROR  ]  Field limit 0.1088136836496835 at the founded beta=0.07371020589345013 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,655 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,657 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,661 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:13,662 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.07034635154221952 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,664 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,666 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,667 - pyMMF.solv [ERROR  ]  Field limit -0.15851030939958755 at the founded beta=0.07034635154221969 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,668 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,669 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,672 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:17:13,673 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.0663497240875851 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,674 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,675 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,676 - pyMMF.solv [ERROR  ]  Field limit 0.0018657080056790828 at the founded beta=0.06634972408758512 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,677 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,678 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,680 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:17:13,682 - pyMMF.solv [ERROR  ]  Field limit 0.7430158696088341 at the founded beta=0.05754942944016873 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,683 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,685 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,686 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 9
+2026-04-11 17:17:13,687 - pyMMF.solv [ERROR  ]  Field limit -0.029032263868237318 at the founded beta=0.04737807380992789 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,689 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,690 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,692 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 10
+2026-04-11 17:17:13,693 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 11
+2026-04-11 17:17:13,695 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 12
+2026-04-11 17:17:13,702 - pyMMF.solv [INFO   ]  Found 12 radial mode(s) for m=2
+2026-04-11 17:17:13,704 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:13,704 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.09422662279989036 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,705 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,705 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,708 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.09422662279989036 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,709 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,710 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,712 - pyMMF.solv [ERROR  ]  Field limit -0.2000718301128112 at the founded beta=0.09422662279989025 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,712 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,714 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,716 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:13,717 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.0873096282866031 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,718 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,719 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,721 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.0873096282866031 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,722 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,722 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,724 - pyMMF.solv [ERROR  ]  Field limit 0.004048442760109312 at the founded beta=0.08730962828660323 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,725 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,726 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,727 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:13,729 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.08124604603495192 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,731 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,731 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,733 - pyMMF.solv [ERROR  ]  Field limit 0.6505177623779049 at the founded beta=0.08124604603495211 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,733 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,734 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,735 - pyMMF.solv [ERROR  ]  Field limit 0.002584771353021553 at the founded beta=0.08124604603495211 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,736 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,737 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,740 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:13,741 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.07704237978152875 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,742 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,743 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,744 - pyMMF.solv [ERROR  ]  Field limit 0.0010579797031306756 at the founded beta=0.07704237978152871 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,744 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,745 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,747 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:13,748 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.07287185110394354 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,749 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,750 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,751 - pyMMF.solv [ERROR  ]  Field limit 0.04270330759132688 at the founded beta=0.07287185110394381 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,752 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,752 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,754 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:13,755 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.06589064881495879 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,756 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,757 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,758 - pyMMF.solv [ERROR  ]  Field limit -0.010254463780482644 at the founded beta=0.06589064881495894 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,760 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,760 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,762 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:17:13,764 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.05722657323392123 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,765 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,766 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,767 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:17:13,768 - pyMMF.solv [ERROR  ]  Field limit 0.006810919862262757 at the founded beta=0.04713363183284836 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,769 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,770 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,772 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 9
+2026-04-11 17:17:13,774 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 10
+2026-04-11 17:17:13,775 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 11
+2026-04-11 17:17:13,776 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 12
+2026-04-11 17:17:13,777 - pyMMF.solv [ERROR  ]  Field limit -0.05689643950100009 at the founded beta=0.0033171260702460743 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,778 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,778 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,780 - pyMMF.solv [ERROR  ]  Field limit -0.0064027664499436 at the founded beta=0.0033171260702460534 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,781 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,781 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,782 - pyMMF.solv [ERROR  ]  Field limit -0.0014967731449049184 at the founded beta=0.0033171260702460795 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,783 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,784 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,789 - pyMMF.solv [INFO   ]  Found 11 radial mode(s) for m=3
+2026-04-11 17:17:13,790 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:13,791 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.09045479252323371 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,791 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,792 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,793 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.09045479252323371 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,794 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,794 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,795 - pyMMF.solv [ERROR  ]  Field limit 0.06421050772568371 at the founded beta=0.09045479252323377 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,795 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,797 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,798 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:13,799 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.08356951968501444 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,800 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,801 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,802 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.08356951968501444 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,803 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,805 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,805 - pyMMF.solv [ERROR  ]  Field limit 0.012661182692066938 at the founded beta=0.08356951968501412 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,805 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,807 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,809 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:13,810 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.07755470022894231 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,811 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,811 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,813 - pyMMF.solv [ERROR  ]  Field limit 0.2887977626982815 at the founded beta=0.07755470022894254 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,813 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,814 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,815 - pyMMF.solv [ERROR  ]  Field limit 0.0012435071366729165 at the founded beta=0.07755470022894251 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,815 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,816 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,818 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:13,819 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.07197651818354195 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,820 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,821 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,822 - pyMMF.solv [ERROR  ]  Field limit 0.0211779581344929 at the founded beta=0.07197651818354207 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,823 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,824 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,825 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:13,827 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.06753042463134151 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,828 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,828 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,829 - pyMMF.solv [ERROR  ]  Field limit 0.006087514133671644 at the founded beta=0.06753042463134167 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,830 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,830 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,831 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:13,832 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.0650989852470594 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,833 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,833 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,834 - pyMMF.solv [ERROR  ]  Field limit -0.0038519708126192095 at the founded beta=0.06509898524705947 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,835 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,836 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,838 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:17:13,839 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.05668641322868022 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,839 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,840 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,842 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:17:13,843 - pyMMF.solv [ERROR  ]  Field limit 0.03678467182093937 at the founded beta=0.046725742626068614 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,844 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,844 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,846 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 9
+2026-04-11 17:17:13,848 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 10
+2026-04-11 17:17:13,850 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 11
+2026-04-11 17:17:13,856 - pyMMF.solv [INFO   ]  Found 11 radial mode(s) for m=4
+2026-04-11 17:17:13,856 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:13,857 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.08665689070486865 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,857 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,858 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,859 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.08665689070486865 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,860 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,861 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,861 - pyMMF.solv [ERROR  ]  Field limit -0.00806444555866719 at the founded beta=0.08665689070486844 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,862 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,863 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,864 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:13,866 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.07975902810466812 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,866 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,867 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,868 - pyMMF.solv [ERROR  ]  Field limit 0.7535325424393805 at the founded beta=0.0797590281046682 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,869 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,870 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,870 - pyMMF.solv [ERROR  ]  Field limit 0.0030794638553610885 at the founded beta=0.07975902810466812 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,871 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,872 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,874 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:13,875 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.07377814287810097 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,876 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,876 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,877 - pyMMF.solv [ERROR  ]  Field limit 0.1275312805738988 at the founded beta=0.07377814287810122 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,877 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,878 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,879 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:13,880 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.06948643699871809 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,881 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,881 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,883 - pyMMF.solv [ERROR  ]  Field limit -0.040800413191838324 at the founded beta=0.06948643699871818 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,883 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,884 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,885 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:13,886 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.06398864480069111 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,887 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,887 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,889 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:13,890 - pyMMF.solv [ERROR  ]  Field limit -0.031672602806535534 at the founded beta=0.0559255064954535 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,891 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,892 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,894 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:17:13,895 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.05128311625098228 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,896 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,896 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,897 - pyMMF.solv [ERROR  ]  Field limit 0.025127728598149778 at the founded beta=0.051283116250982336 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,898 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,898 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,900 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:17:13,900 - pyMMF.solv [ERROR  ]  Field limit 0.009069226759075939 at the founded beta=0.046153623019688006 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,901 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,902 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,904 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 9
+2026-04-11 17:17:13,906 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 10
+2026-04-11 17:17:13,907 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 11
+2026-04-11 17:17:13,915 - pyMMF.solv [INFO   ]  Found 11 radial mode(s) for m=5
+2026-04-11 17:17:13,915 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:13,916 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.08285583834498275 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,917 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,917 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,919 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.08285583834498275 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,920 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,920 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,921 - pyMMF.solv [ERROR  ]  Field limit 0.006043510302101407 at the founded beta=0.08285583834498268 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,922 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,923 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,924 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:13,925 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.07596433961040452 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,926 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,926 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,927 - pyMMF.solv [ERROR  ]  Field limit 0.3744360459291155 at the founded beta=0.07596433961040436 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,927 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,929 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,930 - pyMMF.solv [ERROR  ]  Field limit 0.0016614245063949833 at the founded beta=0.07596433961040439 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,931 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,931 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:13,933 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:13,934 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.06981150722201107 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,935 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,937 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,939 - pyMMF.solv [ERROR  ]  Field limit -0.053104600268705504 at the founded beta=0.069811507222011 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,940 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,942 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,947 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:13,949 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.06472543299856887 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,951 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,955 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,958 - pyMMF.solv [ERROR  ]  Field limit -0.009263922352441164 at the founded beta=0.06472543299856906 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,959 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,960 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,963 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:13,964 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.062257658573193486 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,965 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,966 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,966 - pyMMF.solv [ERROR  ]  Field limit -0.003935604135972995 at the founded beta=0.06225765857319347 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,967 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,967 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,971 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:13,973 - pyMMF.solv [ERROR  ]  Field limit 0.8800071903743112 at the founded beta=0.054936522782339174 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,975 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,976 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,979 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:17:13,979 - pyMMF.solv [ERROR  ]  Field limit 0.0036084375125141166 at the founded beta=0.045416054321076316 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,980 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,982 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,983 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:17:13,985 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 9
+2026-04-11 17:17:13,986 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.029178033618921836 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,987 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,988 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:13,989 - pyMMF.solv [ERROR  ]  Field limit -0.012042017612720847 at the founded beta=0.029178033618921854 is greater than field_limit_tol=0.001
+2026-04-11 17:17:13,990 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:13,990 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:13,992 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 10
+2026-04-11 17:17:13,994 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 11
+2026-04-11 17:17:14,001 - pyMMF.solv [INFO   ]  Found 11 radial mode(s) for m=6
+2026-04-11 17:17:14,002 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,003 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.07905216263050854 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,004 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,004 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,005 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.07905216263050854 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,006 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,006 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,008 - pyMMF.solv [ERROR  ]  Field limit 0.0066475292490939765 at the founded beta=0.07905216263050845 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,008 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,009 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:14,011 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,012 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.07216088574709897 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,013 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,014 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,015 - pyMMF.solv [ERROR  ]  Field limit 0.08590897887385865 at the founded beta=0.07216088574709893 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,015 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,017 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,020 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:14,021 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.06624560252895831 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,021 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,022 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,023 - pyMMF.solv [ERROR  ]  Field limit -0.0033104758821711675 at the founded beta=0.06624560252895806 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,024 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,024 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,026 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:14,027 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.06089744732702493 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,028 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,028 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,029 - pyMMF.solv [ERROR  ]  Field limit 0.003793226152208004 at the founded beta=0.06089744732702472 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,030 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,030 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,032 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:14,032 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.05561047221480318 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,034 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,034 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,035 - pyMMF.solv [ERROR  ]  Field limit -0.0012849534456700993 at the founded beta=0.05561047221480316 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,037 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,037 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,039 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:14,040 - pyMMF.solv [ERROR  ]  Field limit 0.47727537267971715 at the founded beta=0.053694815958238176 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,041 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,042 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,043 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:17:14,044 - pyMMF.solv [ERROR  ]  Field limit -0.011481628720452046 at the founded beta=0.04451121097812865 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,045 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,045 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,047 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:17:14,049 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 9
+2026-04-11 17:17:14,051 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 10
+2026-04-11 17:17:14,053 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 11
+2026-04-11 17:17:14,054 - pyMMF.solv [ERROR  ]  Field limit -0.0012827787300906724 at the founded beta=0.001704935052793846 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,054 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,055 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,062 - pyMMF.solv [INFO   ]  Found 10 radial mode(s) for m=7
+2026-04-11 17:17:14,062 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,063 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.07524729339820005 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,064 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,064 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,066 - pyMMF.solv [ERROR  ]  Field limit 0.3142482696080851 at the founded beta=0.07524729339820005 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,066 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,067 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,069 - pyMMF.solv [ERROR  ]  Field limit 0.0014040128282307904 at the founded beta=0.07524729339819998 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,069 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,070 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.29a
+2026-04-11 17:17:14,072 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,072 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.06833793906962457 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,072 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,074 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,075 - pyMMF.solv [ERROR  ]  Field limit -0.015094251452638839 at the founded beta=0.06833793906962449 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,076 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,076 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,078 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:14,079 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.06230123757663837 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,080 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,080 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,081 - pyMMF.solv [ERROR  ]  Field limit 0.0025863752848118817 at the founded beta=0.062301237576638274 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,082 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,082 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,084 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:14,085 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.05807007738322481 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,085 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,087 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,087 - pyMMF.solv [ERROR  ]  Field limit 0.001183016323024965 at the founded beta=0.058070077383224915 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,089 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,090 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,092 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:14,093 - pyMMF.solv [ERROR  ]  Field limit 0.4231200882930273 at the founded beta=0.05222988253683834 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,094 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,094 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,096 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:14,098 - pyMMF.solv [ERROR  ]  Field limit -0.39718699186387296 at the founded beta=0.044581771328132305 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,098 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,099 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,101 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:17:14,102 - pyMMF.solv [ERROR  ]  Field limit -0.0126609638524208 at the founded beta=0.04343606928858798 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,102 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,103 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,105 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:17:14,106 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 9
+2026-04-11 17:17:14,107 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 10
+2026-04-11 17:17:14,113 - pyMMF.solv [INFO   ]  Found 10 radial mode(s) for m=8
+2026-04-11 17:17:14,114 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,115 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.0714411578942448 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,115 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,116 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,117 - pyMMF.solv [ERROR  ]  Field limit 0.17442461213691138 at the founded beta=0.07144115789424488 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,118 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,118 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,120 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,121 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.06454326608361266 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,122 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,122 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,123 - pyMMF.solv [ERROR  ]  Field limit -0.00870198949686178 at the founded beta=0.06454326608361285 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,123 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,125 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,127 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:14,129 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.05836859384916669 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,130 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,130 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,132 - pyMMF.solv [ERROR  ]  Field limit -0.0013154071091277888 at the founded beta=0.05836859384916659 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,133 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,134 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,137 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:14,140 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.05369478387799895 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,141 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,142 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,145 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:14,148 - pyMMF.solv [ERROR  ]  Field limit -0.41543623287229253 at the founded beta=0.05036895463206675 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,148 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,150 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,151 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:14,153 - pyMMF.solv [ERROR  ]  Field limit 0.015216884993395546 at the founded beta=0.04218743867722583 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,153 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,153 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,156 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:17:14,159 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:17:14,161 - pyMMF.solv [ERROR  ]  Field limit -0.02370563088268048 at the founded beta=0.031391201076775434 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,162 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,163 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,164 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 9
+2026-04-11 17:17:14,167 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 10
+2026-04-11 17:17:14,174 - pyMMF.solv [INFO   ]  Found 10 radial mode(s) for m=9
+2026-04-11 17:17:14,174 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,175 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.06763264605566413 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,177 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,178 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,179 - pyMMF.solv [ERROR  ]  Field limit -0.04149407014775783 at the founded beta=0.06763264605566406 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,179 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,180 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,181 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,182 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.06073452135378707 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,183 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,184 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,186 - pyMMF.solv [ERROR  ]  Field limit 0.0038337819015237455 at the founded beta=0.06073452135378682 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,186 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,187 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,189 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:14,191 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.05476683551495075 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,191 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,191 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,193 - pyMMF.solv [ERROR  ]  Field limit 0.0011654669409868585 at the founded beta=0.05476683551495098 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,194 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,194 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,197 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:14,197 - pyMMF.solv [ERROR  ]  Field limit 0.26400753321448794 at the founded beta=0.04896087396805119 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,198 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,198 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,199 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:14,200 - pyMMF.solv [ERROR  ]  Field limit -0.23635139374383074 at the founded beta=0.04644745495301798 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,201 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,202 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,204 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:14,206 - pyMMF.solv [ERROR  ]  Field limit 0.009069157890552727 at the founded beta=0.04075626545393428 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,206 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,207 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,208 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:17:14,210 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:17:14,212 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 9
+2026-04-11 17:17:14,213 - pyMMF.solv [ERROR  ]  Field limit 0.027186757536944828 at the founded beta=0.016210832253463283 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,213 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,214 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,215 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 10
+2026-04-11 17:17:14,222 - pyMMF.solv [INFO   ]  Found 9 radial mode(s) for m=10
+2026-04-11 17:17:14,222 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,222 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.06382298733996941 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,223 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,223 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,224 - pyMMF.solv [ERROR  ]  Field limit 0.0295264792303562 at the founded beta=0.06382298733996943 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,226 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,226 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,228 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,229 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.05690643061057038 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,230 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,231 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,231 - pyMMF.solv [ERROR  ]  Field limit 0.002024518023612822 at the founded beta=0.056906430610570165 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,232 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,233 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,234 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:14,235 - pyMMF.solv [ERROR  ]  Field limit 0.26780572297326016 at the founded beta=0.05097129482685979 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,235 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,237 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,239 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:14,240 - pyMMF.solv [ERROR  ]  Field limit 0.006491133241273166 at the founded beta=0.04619176536397179 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,241 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,242 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,245 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:14,245 - pyMMF.solv [ERROR  ]  Field limit -0.003409852705170816 at the founded beta=0.03920000668240383 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,247 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,247 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,249 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:14,250 - pyMMF.solv [ERROR  ]  Field limit 0.011002687853547664 at the founded beta=0.03852522890908065 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,251 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,251 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,254 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:17:14,254 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:17:14,255 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 9
+2026-04-11 17:17:14,262 - pyMMF.solv [INFO   ]  Found 9 radial mode(s) for m=11
+2026-04-11 17:17:14,263 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,263 - pyMMF.solv [ERROR  ]  Field limit -1.0 at the founded beta=0.060012114671008504 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,264 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,265 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,265 - pyMMF.solv [ERROR  ]  Field limit -0.012262362233478484 at the founded beta=0.060012114671008525 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,266 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,267 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,268 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,269 - pyMMF.solv [ERROR  ]  Field limit -0.017486225716813353 at the founded beta=0.053096257364760445 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,270 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,270 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,272 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:14,273 - pyMMF.solv [ERROR  ]  Field limit -0.07806941503236604 at the founded beta=0.0469467851006459 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,274 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,274 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,276 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:14,277 - pyMMF.solv [ERROR  ]  Field limit 0.0583423068824618 at the founded beta=0.04284827361519515 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,278 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,279 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,280 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:14,281 - pyMMF.solv [ERROR  ]  Field limit -0.0013276963845110289 at the founded beta=0.03731084925243147 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,281 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,282 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,283 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:14,284 - pyMMF.solv [ERROR  ]  Field limit -0.006743945509323587 at the founded beta=0.02930514688076915 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,285 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,285 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,288 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:17:14,289 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:17:14,291 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 9
+2026-04-11 17:17:14,297 - pyMMF.solv [INFO   ]  Found 9 radial mode(s) for m=12
+2026-04-11 17:17:14,297 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,298 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.056199053396169305 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,299 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,300 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,301 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,302 - pyMMF.solv [ERROR  ]  Field limit -0.4374703523268726 at the founded beta=0.0492939678366008 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,303 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,303 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,305 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:14,305 - pyMMF.solv [ERROR  ]  Field limit -0.03618382781758806 at the founded beta=0.04313872961504606 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,307 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,307 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,309 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:14,311 - pyMMF.solv [ERROR  ]  Field limit -0.003141054556118727 at the founded beta=0.038256148363551123 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,313 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,314 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,316 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:14,319 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:14,322 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:17:14,325 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:17:14,328 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 9
+2026-04-11 17:17:14,338 - pyMMF.solv [INFO   ]  Found 9 radial mode(s) for m=13
+2026-04-11 17:17:14,339 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,340 - pyMMF.solv [ERROR  ]  Field limit 1.0 at the founded beta=0.05238420191044789 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,341 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,341 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,343 - pyMMF.solv [ERROR  ]  Field limit 0.003320586941317435 at the founded beta=0.052384201910447944 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,345 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,346 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.43a
+2026-04-11 17:17:14,348 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,349 - pyMMF.solv [ERROR  ]  Field limit 0.06681223685906373 at the founded beta=0.04547180882160618 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,350 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,351 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,354 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:14,354 - pyMMF.solv [ERROR  ]  Field limit -0.006306869642632783 at the founded beta=0.03950575494734187 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,356 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,356 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,358 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:14,358 - pyMMF.solv [ERROR  ]  Field limit -0.0011081397180230574 at the founded beta=0.03363223717491799 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,359 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,360 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,362 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:14,364 - pyMMF.solv [ERROR  ]  Field limit 0.0032370835049224523 at the founded beta=0.03145475484912604 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,365 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,365 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,368 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:14,370 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:17:14,371 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:17:14,373 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 9
+2026-04-11 17:17:14,379 - pyMMF.solv [INFO   ]  Found 8 radial mode(s) for m=14
+2026-04-11 17:17:14,379 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,380 - pyMMF.solv [ERROR  ]  Field limit 0.22815637067511663 at the founded beta=0.04856826038221526 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,381 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,381 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,383 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,384 - pyMMF.solv [ERROR  ]  Field limit -0.02316339335952957 at the founded beta=0.041639746293892416 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,385 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,385 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,388 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:14,388 - pyMMF.solv [ERROR  ]  Field limit -0.015592935504427908 at the founded beta=0.03570868166955065 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,388 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,389 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,390 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:14,392 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:14,394 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:14,395 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:17:14,397 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:17:14,402 - pyMMF.solv [INFO   ]  Found 7 radial mode(s) for m=15
+2026-04-11 17:17:14,403 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,404 - pyMMF.solv [ERROR  ]  Field limit -0.021072920146884264 at the founded beta=0.044750854230009365 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,405 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,405 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,407 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,407 - pyMMF.solv [ERROR  ]  Field limit -0.005026991972842896 at the founded beta=0.03782140399086814 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,408 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,408 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,411 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:14,412 - pyMMF.solv [ERROR  ]  Field limit 0.002865158286437794 at the founded beta=0.03171414370166408 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,413 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,413 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,414 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:14,417 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:14,419 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:14,421 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:17:14,426 - pyMMF.solv [INFO   ]  Found 7 radial mode(s) for m=16
+2026-04-11 17:17:14,427 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,427 - pyMMF.solv [ERROR  ]  Field limit -0.1915343143821414 at the founded beta=0.040931387713472864 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,429 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,429 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,430 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,431 - pyMMF.solv [ERROR  ]  Field limit -0.01577411517829226 at the founded beta=0.03401194668846267 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,431 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,432 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,435 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:14,437 - pyMMF.solv [ERROR  ]  Field limit -0.0013762036531010475 at the founded beta=0.027802508314396644 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,437 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,439 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,441 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:14,443 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:14,445 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:14,446 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:17:14,452 - pyMMF.solv [INFO   ]  Found 6 radial mode(s) for m=17
+2026-04-11 17:17:14,453 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,456 - pyMMF.solv [ERROR  ]  Field limit 0.0365290180584169 at the founded beta=0.03711006657231598 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,457 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,457 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,459 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,460 - pyMMF.solv [ERROR  ]  Field limit -0.004680088078111153 at the founded beta=0.030190629213657057 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,460 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,462 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,463 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:14,465 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:14,467 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:14,468 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:14,478 - pyMMF.solv [INFO   ]  Found 6 radial mode(s) for m=18
+2026-04-11 17:17:14,478 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,481 - pyMMF.solv [ERROR  ]  Field limit -0.02005226661042296 at the founded beta=0.03328744978444111 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,482 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,484 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,487 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,491 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:14,493 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:14,495 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:14,496 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:14,503 - pyMMF.solv [INFO   ]  Found 6 radial mode(s) for m=19
+2026-04-11 17:17:14,504 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,505 - pyMMF.solv [ERROR  ]  Field limit 0.0021718225099527943 at the founded beta=0.029463558359307706 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,506 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,507 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,509 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,511 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:14,512 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:14,514 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:14,516 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:17:14,523 - pyMMF.solv [INFO   ]  Found 5 radial mode(s) for m=20
+2026-04-11 17:17:14,524 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,525 - pyMMF.solv [ERROR  ]  Field limit -0.004261672265133116 at the founded beta=0.025637929725108366 is greater than field_limit_tol=0.001
+2026-04-11 17:17:14,526 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:17:14,526 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:17:14,527 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,529 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:14,531 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:14,533 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:17:14,538 - pyMMF.solv [INFO   ]  Found 4 radial mode(s) for m=21
+2026-04-11 17:17:14,539 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,540 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,542 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:14,543 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:17:14,548 - pyMMF.solv [INFO   ]  Found 3 radial mode(s) for m=22
+2026-04-11 17:17:14,549 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,552 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,553 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:14,558 - pyMMF.solv [INFO   ]  Found 3 radial mode(s) for m=23
+2026-04-11 17:17:14,559 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,560 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,562 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:17:14,567 - pyMMF.solv [INFO   ]  Found 2 radial mode(s) for m=24
+2026-04-11 17:17:14,568 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,569 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:17:14,575 - pyMMF.solv [INFO   ]  Found 1 radial mode(s) for m=25
+2026-04-11 17:17:14,576 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,581 - pyMMF.solv [INFO   ]  Found 1 radial mode(s) for m=26
+2026-04-11 17:17:14,581 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:17:14,587 - pyMMF.solv [INFO   ]  Found 0 radial mode(s) for m=27
+2026-04-11 17:17:14,588 - pyMMF.solv [INFO   ]  Solver found 398 modes is 1.10 seconds.
+2026-04-11 17:17:14,589 - pyMMF.core [DEBUG  ]  Mode data stored in memory.
+2026-04-11 17:18:45,658 - pyMMF.core [DEBUG  ]  Debug mode ON.
+2026-04-11 17:18:45,659 - pyMMF.solv [INFO   ]  Searching for modes with beta_min=7.533456501702382, beta_max=7.592182246175334
+2026-04-11 17:18:45,664 - pyMMF.solv [INFO   ]  Found 11 radial mode(s) for m=0
+2026-04-11 17:18:45,665 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:18:45,667 - pyMMF.solv [ERROR  ]  Field limit 0.06364557612866562 at the founded beta=0.0552698038640992 is greater than field_limit_tol=0.001
+2026-04-11 17:18:45,667 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:18:45,668 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:18:45,670 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:18:45,671 - pyMMF.solv [ERROR  ]  Field limit 0.01916896090857973 at the founded beta=0.04854820580595151 is greater than field_limit_tol=0.001
+2026-04-11 17:18:45,672 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:18:45,672 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:18:45,673 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:18:45,674 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:18:45,677 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:18:45,678 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:18:45,681 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:18:45,683 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:18:45,684 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 9
+2026-04-11 17:18:45,686 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 10
+2026-04-11 17:18:45,688 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 11
+2026-04-11 17:18:45,693 - pyMMF.solv [INFO   ]  Found 11 radial mode(s) for m=1
+2026-04-11 17:18:45,694 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:18:45,696 - pyMMF.solv [ERROR  ]  Field limit -0.15771959119584414 at the founded beta=0.05152715828165304 is greater than field_limit_tol=0.001
+2026-04-11 17:18:45,696 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:18:45,696 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:18:45,699 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:18:45,700 - pyMMF.solv [ERROR  ]  Field limit 0.007151435540288834 at the founded beta=0.044688521536594285 is greater than field_limit_tol=0.001
+2026-04-11 17:18:45,701 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:18:45,701 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:18:45,703 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:18:45,704 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:18:45,705 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:18:45,707 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:18:45,709 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:18:45,710 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:18:45,712 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 9
+2026-04-11 17:18:45,713 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 10
+2026-04-11 17:18:45,715 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 11
+2026-04-11 17:18:45,722 - pyMMF.solv [INFO   ]  Found 10 radial mode(s) for m=2
+2026-04-11 17:18:45,723 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:18:45,725 - pyMMF.solv [ERROR  ]  Field limit 0.017125364900014633 at the founded beta=0.0481572567565688 is greater than field_limit_tol=0.001
+2026-04-11 17:18:45,726 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:18:45,727 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:18:45,730 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:18:45,731 - pyMMF.solv [ERROR  ]  Field limit 0.0016944873049175367 at the founded beta=0.04141386346798075 is greater than field_limit_tol=0.001
+2026-04-11 17:18:45,733 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:18:45,734 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:18:45,736 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:18:45,740 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:18:45,741 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:18:45,744 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:18:45,746 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:18:45,747 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:18:45,749 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 9
+2026-04-11 17:18:45,750 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 10
+2026-04-11 17:18:45,757 - pyMMF.solv [INFO   ]  Found 10 radial mode(s) for m=3
+2026-04-11 17:18:45,758 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:18:45,759 - pyMMF.solv [ERROR  ]  Field limit 0.003622158390126982 at the founded beta=0.04461632745072894 is greater than field_limit_tol=0.001
+2026-04-11 17:18:45,760 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:18:45,762 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:18:45,763 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:18:45,765 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:18:45,766 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:18:45,770 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:18:45,772 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:18:45,774 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:18:45,775 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:18:45,776 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 9
+2026-04-11 17:18:45,778 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 10
+2026-04-11 17:18:45,784 - pyMMF.solv [INFO   ]  Found 8 radial mode(s) for m=4
+2026-04-11 17:18:45,785 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:18:45,786 - pyMMF.solv [ERROR  ]  Field limit 0.002653084094946787 at the founded beta=0.041062830981291924 is greater than field_limit_tol=0.001
+2026-04-11 17:18:45,786 - pyMMF.solv [WARNING]  Boundary condition could not be met.
+2026-04-11 17:18:45,787 - pyMMF.solv [WARNING]  Retrying by changing r_max to 1.59a
+2026-04-11 17:18:45,789 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:18:45,791 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:18:45,793 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:18:45,794 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:18:45,795 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:18:45,797 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:18:45,798 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 8
+2026-04-11 17:18:45,804 - pyMMF.solv [INFO   ]  Found 7 radial mode(s) for m=5
+2026-04-11 17:18:45,805 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:18:45,807 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:18:45,808 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:18:45,810 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:18:45,812 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:18:45,814 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:18:45,816 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:18:45,822 - pyMMF.solv [INFO   ]  Found 7 radial mode(s) for m=6
+2026-04-11 17:18:45,823 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:18:45,824 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:18:45,826 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:18:45,828 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:18:45,830 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:18:45,832 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:18:45,833 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 7
+2026-04-11 17:18:45,840 - pyMMF.solv [INFO   ]  Found 6 radial mode(s) for m=7
+2026-04-11 17:18:45,840 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:18:45,843 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:18:45,845 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:18:45,846 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:18:45,847 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:18:45,849 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 6
+2026-04-11 17:18:45,855 - pyMMF.solv [INFO   ]  Found 5 radial mode(s) for m=8
+2026-04-11 17:18:45,856 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:18:45,857 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:18:45,859 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:18:45,862 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:18:45,864 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 5
+2026-04-11 17:18:45,869 - pyMMF.solv [INFO   ]  Found 4 radial mode(s) for m=9
+2026-04-11 17:18:45,870 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:18:45,872 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:18:45,873 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:18:45,876 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:18:45,888 - pyMMF.solv [INFO   ]  Found 4 radial mode(s) for m=10
+2026-04-11 17:18:45,889 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:18:45,891 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:18:45,893 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:18:45,896 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 4
+2026-04-11 17:18:45,903 - pyMMF.solv [INFO   ]  Found 3 radial mode(s) for m=11
+2026-04-11 17:18:45,904 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:18:45,905 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:18:45,907 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 3
+2026-04-11 17:18:45,914 - pyMMF.solv [INFO   ]  Found 2 radial mode(s) for m=12
+2026-04-11 17:18:45,914 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:18:45,916 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:18:45,923 - pyMMF.solv [INFO   ]  Found 2 radial mode(s) for m=13
+2026-04-11 17:18:45,924 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:18:45,926 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 2
+2026-04-11 17:18:45,932 - pyMMF.solv [INFO   ]  Found 1 radial mode(s) for m=14
+2026-04-11 17:18:45,932 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:18:45,940 - pyMMF.solv [INFO   ]  Found 1 radial mode(s) for m=15
+2026-04-11 17:18:45,942 - pyMMF.solv [INFO   ]  Searching propagation constant for |l| = 1
+2026-04-11 17:18:45,949 - pyMMF.solv [INFO   ]  Found 0 radial mode(s) for m=16
+2026-04-11 17:18:45,950 - pyMMF.solv [INFO   ]  Solver found 173 modes is 0.29 seconds.
+2026-04-11 17:18:45,951 - pyMMF.core [DEBUG  ]  Mode data stored in memory.

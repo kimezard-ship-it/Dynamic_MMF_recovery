@@ -1,0 +1,408 @@
+\documentclass[UTF8]{ctexart}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+\title{train log 1}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{实验概述}
+
+本次实验对应 notebook：
+\begin{center}
+    \texttt{primary\_direct\_tm\_predictor\_CNN\_run1.ipynb}
+\end{center}
+
+实验目标是训练一个直接预测传输矩阵的 CNN baseline：
+\begin{equation}
+    \widehat{\bm{T}}_s = F_{\theta}\left(\bm{Y}^{s}_{\mathrm{probe}}\right),
+\end{equation}
+其中 $\bm{Y}^{s}_{\mathrm{probe}}$ 是第 $s$ 个光纤状态下固定 probe 的输出散斑，$\bm{T}_s \in \mathbb{C}^{512 \times 512}$ 是对应的状态相关传输矩阵。
+
+本次实验不训练 downstream input recovery 网络，重点验证从 probe speckle 到 state-dependent TM 的直接监督预测是否可行，并初步检查预测出的 $\widehat{\bm{T}}_s$ 是否能通过物理前向模型传播 probe。
+
+\section{数据与训练设置}
+
+\begin{figure}[h] % [H] 表示固定在当前位置
+    \centering % 图片居中
+    % 图片路径：可以是 图片名.png / 文件夹/图片名.jpg
+    \includegraphics[width=1\textwidth]{data_eg.png} 
+    \caption{数据生成可视化} % 图片标题
+    \label{fig:001} % 图片标签（用于交叉引用）
+\end{figure}
+
+HDF5 数据字段包含：
+\begin{itemize}
+    \item \texttt{Tm}: $(2000,512,512)$，complex64，真实传输矩阵；
+    \item \texttt{M}: $(16384,512)$，complex64，固定模式矩阵；
+    \item \texttt{A\_in}: $(512,2048)$，complex64，probe 输入模式系数；
+    \item \texttt{probe\_bits}: $(2048,32,32)$，uint8；
+    \item \texttt{probe\_fields\_32}: $(2048,32,32)$，complex64；
+    \item \texttt{kappas}: $(2000,)$，float32。
+\end{itemize}
+
+状态级数据划分为：
+\begin{equation}
+    N_{\mathrm{train}} = 1600,\qquad
+    N_{\mathrm{val}} = 200,\qquad
+    N_{\mathrm{test}} = 200.
+\end{equation}
+
+每个状态使用 $64$ 个训练 probe，另有 $32$ 个 holdout probe 用于 forward consistency 检查。输入 speckle 尺寸为 $32 \times 32$，传输矩阵维度为 $512 \times 512$。
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{ll}
+\toprule
+配置项 & 数值 \\
+\midrule
+run mode & full \\
+seed & 7 \\
+batch size & 1 \\
+gradient accumulation & 4 \\
+epochs & 100 \\
+learning rate & $2\times 10^{-4}$ \\
+weight decay & $1\times 10^{-4}$ \\
+AMP & true \\
+encoder dim & 128 \\
+probe CNN width & 16 \\
+aggregation & attention \\
+warmup epochs & 5 \\
+$\lambda_T$ & 1.0 \\
+$\lambda_F$ & 0.05 \\
+$\lambda_G$ & 0.001 \\
+forward probe limit & 16 \\
+\bottomrule
+\end{tabular}
+\caption{本次训练主要超参数。}
+\end{table}
+
+训练设备为 NVIDIA GeForce RTX 4090D，显存约 23.52 GiB。100 个 epoch 总耗时约 $8.28$ 小时，平均每个 epoch 约 $298.2$ 秒。
+
+\section{损失函数与评价指标}
+
+主监督项为 phase-aligned TM regression loss。由于复数传输矩阵存在整体相位不确定性，训练和评价时先对预测矩阵进行全局相位对齐：
+\begin{equation}
+    \widehat{\bm{T}}_s \leftarrow
+    \widehat{\bm{T}}_s \exp(-i\phi_s).
+\end{equation}
+
+训练总损失包含三部分：
+\begin{equation}
+    \mathcal{L}
+    =
+    \lambda_T \mathcal{L}_{T}
+    +
+    \lambda_F \mathcal{L}_{F}
+    +
+    \lambda_G \mathcal{L}_{G}.
+\end{equation}
+
+其中 $\mathcal{L}_{T}$ 是 phase-aligned TM loss，$\mathcal{L}_{F}$ 是基于物理前向传播的 speckle consistency loss，$\mathcal{L}_{G}$ 是 Gram matching loss。前 $5$ 个 warmup epoch 只使用 $\mathcal{L}_{T}$，之后启用完整损失。
+
+\section{训练结果}
+
+\begin{figure}[H] % [H] 表示固定在当前位置
+    \centering % 图片居中
+    % 图片路径：可以是 图片名.png / 文件夹/图片名.jpg
+    \includegraphics[width=0.8\textwidth]{metrics_figure1.png} 
+    \caption{训练曲线} % 图片标题
+    \label{fig:002} % 图片标签（用于交叉引用）
+\end{figure}
+\textbf{注：\(L_G\) 从第五轮开始计算，因此出现竖直上升情况。}
+
+训练初始 loss 为：
+\begin{equation}
+    \mathcal{L}_{\mathrm{init}} = 5.3879.
+\end{equation}
+
+训练过程中的关键 epoch 指标如下。
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrrrrr}
+\toprule
+epoch & train TM & val TM & val $F_{\mathrm{train}}$ & val $F_{\mathrm{hold}}$ & val Gram \\
+\midrule
+1   & 1.1100 & 0.9948 & 0.9527 & 1.1000 & 0.9934 \\
+5   & 0.4864 & 0.6469 & 0.4452 & 0.7231 & 0.7272 \\
+6   & 0.3858 & 0.5970 & 0.3414 & 0.7246 & 0.6616 \\
+10  & 0.2737 & 0.5133 & 0.2884 & 0.7277 & 0.5570 \\
+20  & 0.2067 & 0.4524 & 0.2607 & 0.7256 & 0.4553 \\
+30  & 0.1907 & 0.4322 & 0.2439 & 0.7221 & 0.4200 \\
+50  & 0.1856 & 0.4221 & 0.2361 & 0.7213 & 0.4001 \\
+70  & 0.1816 & 0.4198 & 0.2347 & 0.7213 & 0.3999 \\
+90  & 0.1788 & 0.4187 & 0.2338 & 0.7214 & 0.3977 \\
+99  & 0.1775 & 0.4173 & 0.2332 & 0.7211 & 0.3964 \\
+100 & 0.1780 & 0.4184 & 0.2354 & 0.7215 & 0.4012 \\
+\bottomrule
+\end{tabular}
+\caption{训练过程中的关键指标。}
+\end{table}
+
+根据 validation TM loss，最佳 checkpoint 出现在 epoch 99：
+\begin{equation}
+    \mathrm{best\ val\ TM} = 0.4173.
+\end{equation}
+
+对应指标为：
+\begin{equation}
+    F_{\mathrm{train}} = 0.2332,\qquad
+    F_{\mathrm{hold}} = 0.7211,\qquad
+    \mathrm{Gram} = 0.3964.
+\end{equation}
+
+最后 $10$ 个 epoch 的 validation TM loss 均值约为 $0.4188$，标准差约为 $9.15\times 10^{-4}$。这说明模型在后期已经基本收敛，继续训练带来的收益较小。
+
+\begin{figure}[H] % [H] 表示固定在当前位置
+    \centering % 图片居中
+    % 图片路径：可以是 图片名.png / 文件夹/图片名.jpg
+    \includegraphics[width=0.8\textwidth]{Tm_result.png} 
+    \caption{Tm 恢复结果示例} % 图片标题
+    \label{fig:003} % 图片标签（用于交叉引用）
+\end{figure}
+
+\textbf{注：由于相位在Tm幅值很小处基本没有作用，网络预测的Tm在幅值较大区域的相位分布与真实Tm基本一致，但在幅值较小区域的相位则完全不相关。}
+
+\begin{figure}[H] % [H] 表示固定在当前位置
+    \centering % 图片居中
+    % 图片路径：可以是 图片名.png / 文件夹/图片名.jpg
+    \includegraphics[width=0.8\textwidth]{speckel_result.png} 
+    \caption{用预测Tm前向传播观察散斑一致性} % 图片标题
+    \label{fig:004} % 图片标签（用于交叉引用）
+\end{figure}
+
+\section{训练过程分析}
+
+整体看，模型已经成功从固定 probe speckle 中学习到与状态相关的 TM 表征。前 $30$ 个 epoch 是主要收敛阶段，validation TM loss 从 $0.9948$ 快速下降到 $0.4322$。之后进入平台期，epoch 30 到 epoch 100 的提升幅度约为 $0.014$，边际收益明显变小。
+
+训练集 TM loss 最终约为 $0.178$，validation TM loss 最终约为 $0.418$。二者之间存在明显 gap，说明模型已经对训练状态形成较强拟合，但对未见状态的泛化仍有提升空间。不过 validation 曲线后期较稳定，没有出现严重发散或大幅过拟合。
+
+forward train consistency 指标从初始的 $0.9527$ 降至约 $0.233$，说明加入 forward loss 后，预测 TM 对训练 probe 的物理传播结果有明显改善。
+
+\section{潜在问题}
+
+最主要的问题是 holdout forward consistency 没有随训练显著改善。其数值在 early stage 从 $1.1000$ 降到约 $0.72$ 后，长期维持在 $0.721$ 附近；最佳值甚至出现在 epoch 3，为 $0.7111$。这与 validation TM loss、train forward loss 的持续下降不一致。
+
+该现象有两种可能解释：
+\begin{itemize}
+    \item 模型只学会了对训练 probe 的 forward consistency，而没有学到对未见 probe 的稳定物理泛化；
+    \item holdout speckle 与由真实 $\bm{T}$、$\bm{M}$、$\bm{A}_{\mathrm{holdout}}$ 重算得到的 forward speckle 本身存在定义或数据协议不一致。
+\end{itemize}
+
+partial propagation visualization 给出了一个重要线索。对一个 validation 样本，预测 TM 相对于 true TM 重算传播结果的 per-probe relative error 为：
+\begin{equation}
+    [0.2443,\ 0.2374,\ 0.2739,\ 0.2491,\ 0.2521,\ 0.2626].
+\end{equation}
+
+但 stored holdout speckle 与 true TM 重算 speckle 之间的 relative error 为：
+\begin{equation}
+    [0.6707,\ 0.7290,\ 0.7598,\ 0.6760,\ 0.6504,\ 0.7254].
+\end{equation}
+
+这说明当前 HDF5 中的 stored holdout speckle 可能与 notebook 中的 forward model 不完全一致。潜在原因包括：
+\begin{itemize}
+    \item stored speckle 使用的是 amplitude，而 forward loss 默认比较 intensity；
+    \item speckle normalization 协议不一致；
+    \item \texttt{A\_holdout} 的 probe 顺序与 stored holdout speckle 不匹配；
+    \item \texttt{M}、\texttt{Tm} 或 probe field 的定义存在共轭、转置、尺度或 reshape 约定差异；
+    \item holdout speckle 不是由同一组 $\bm{M}$、$\bm{T}$、$\bm{A}$ 按当前 notebook 公式生成。
+\end{itemize}
+
+因此，当前 $F_{\mathrm{hold}}$ 指标暂时不能直接作为模型物理泛化能力的可靠判断依据。需要先验证数据协议，再决定是否调整模型或损失权重。
+
+\section{结论}
+
+本次实验可以作为 primary objective 的第一版有效 baseline。结论如下：
+\begin{itemize}
+    \item CNN + attention aggregation + direct TM decoder 可以从 probe speckle 中学习状态相关 TM；
+    \item phase-aligned TM validation loss 收敛到约 $0.417$，说明监督预测任务是可学习的；
+    \item train forward consistency 明显改善，说明预测 TM 至少对训练 probe 的物理传播有意义；
+    \item holdout forward consistency 没有同步改善，且 stored-vs-recomputed speckle 误差很大，提示数据协议或 forward 定义需要优先排查；
+    \item notebook 中尚未看到 test set 上的最终 evaluation，因此目前不应报告 test performance。
+\end{itemize}
+
+\section{后续计划}
+
+下一步建议优先做数据协议检查，而不是马上更换网络结构：
+\begin{enumerate}
+    \item 使用真实 $\bm{T}$、$\bm{M}$、$\bm{A}_{\mathrm{train}}$ 和 $\bm{A}_{\mathrm{holdout}}$ 重算 speckle；
+    \item 分别比较 amplitude 定义 $|\bm{MTA}|$ 和 intensity 定义 $|\bm{MTA}|^2$ 与 stored speckle 的误差；
+    \item 检查 normalization、probe 顺序、reshape 方式、复数共轭和矩阵乘法方向；
+    \item 在 best checkpoint 上补充 test evaluation，报告 test TM、test Gram、test forward train 和 test forward holdout；
+    \item 在确认 forward 协议正确后，再做 $\lambda_F=0$、$\lambda_G=0$、不同 probe 数量、不同 aggregation 方式的 ablation。
+\end{enumerate}
+
+\newpage
+
+\title{train log 2}
+\maketitle
+
+\section{Baseline D full run 训练记录}
+
+本次训练日志来自远程运行完成后的 notebook：
+\begin{center}
+    \texttt{Remote\_runned/primary\_direct\_tm\_predictor\_baselineD.ipynb}
+\end{center}
+
+该 run 使用 Baseline D 结构，即 patch speckle Transformer 作为 per-probe encoder，probe Transformer pooling 作为 probe 聚合模块，并使用 coordinate decoder 直接回归复数传输矩阵 $\bm{T}_s$。主要结构参数如下：
+\begin{itemize}
+    \item per-probe encoder: patch speckle Transformer, 2 layers, 4 heads, patch size $4$, dropout $0.1$;
+    \item probe aggregation: probe Transformer pooling, 2 layers, 4 heads, dropout $0.1$;
+    \item decoder: coordinate decoder;
+    \item model parameters: $681{,}506$;
+    \item input probes: $64$ train probes; holdout evaluation uses $32$ probes;
+    \item speckle resolution: $32\times 32$;
+    \item TM size: $512\times512$ complex matrix.
+\end{itemize}
+
+\section{训练设置}
+
+数据划分与输入规模如下：
+\begin{equation}
+    N_{\mathrm{train}}=1600,\qquad
+    N_{\mathrm{val}}=200,\qquad
+    N_{\mathrm{test}}=200.
+\end{equation}
+
+训练设备为 NVIDIA GeForce RTX 4090 D，显存约 $23.52$ GiB。关键训练超参数如下表所示。
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\toprule
+item & value \\
+\midrule
+run mode & full \\
+seed & 7 \\
+batch size & 1 \\
+gradient accumulation & 4 \\
+epochs & 100 \\
+learning rate & $2\times 10^{-4}$ \\
+weight decay & $1\times10^{-4}$ \\
+AMP & true \\
+encoder dim & 128 \\
+probe encode chunk & 8 \\
+warmup epochs & 5 \\
+$\lambda_T$ & 1.0 \\
+$\lambda_F$ & 0.05 \\
+$\lambda_G$ & 0.001 \\
+forward probe limit & 16 \\
+monitor metric & \texttt{tm\_rel} \\
+early stop patience & 15 \\
+early stop min delta & $5\times10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\caption{Baseline D full run 训练超参数。}
+\end{table}
+
+训练开始前的 sanity check 表明 stored speckle 与 forward recomputation 基本一致：
+\begin{equation}
+    \mathrm{train\ mean\ rel}=3.985\times10^{-4},\qquad
+    \mathrm{holdout\ mean\ rel}=3.999\times10^{-4}.
+\end{equation}
+初始 loss 为
+\begin{equation}
+    \mathcal{L}_{\mathrm{init}} = 4.9210.
+\end{equation}
+
+\section{训练过程与早停}
+
+本次 full run 在 epoch 76 触发 early stopping。最佳 checkpoint 出现在 epoch 61，监控指标为 validation TM relative loss：
+\begin{equation}
+    \mathrm{best\ val\ TM}=0.4177848937.
+\end{equation}
+
+训练中若干关键 epoch 的指标如下。
+
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rrrrrrrr}
+\toprule
+epoch & train total & train TM & train $F$ & train $G$ & val TM & $F_{\mathrm{train}}$ & $F_{\mathrm{hold}}$ \\
+\midrule
+1  & 1.0930 & 1.0930 & 0      & 0      & 0.9944 & 0.9223 & 0.8820 \\
+5  & 0.6635 & 0.6635 & 0      & 0      & 0.7767 & 0.5376 & 0.5478 \\
+10 & 0.2970 & 0.2915 & 0.1026 & 0.3597 & 0.5314 & 0.3049 & 0.3446 \\
+20 & 0.2073 & 0.2030 & 0.0788 & 0.2819 & 0.4571 & 0.2885 & 0.3128 \\
+30 & 0.1905 & 0.1870 & 0.0665 & 0.2076 & 0.4429 & 0.2453 & 0.2634 \\
+48 & 0.1816 & 0.1785 & 0.0591 & 0.1691 & 0.4229 & 0.2401 & 0.2570 \\
+56 & 0.1836 & 0.1803 & 0.0622 & 0.1950 & 0.4212 & 0.2419 & 0.2574 \\
+61 & 0.1820 & 0.1788 & 0.0598 & 0.1768 & \textbf{0.4178} & 0.2367 & 0.2546 \\
+70 & 0.1805 & 0.1774 & 0.0588 & 0.1715 & 0.4212 & 0.2373 & 0.2540 \\
+76 & 0.1823 & 0.1790 & 0.0617 & 0.1933 & 0.4301 & 0.2671 & 0.2678 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Baseline D full run 的关键 epoch 指标。}
+\end{table}
+
+epoch 61 的完整验证指标为
+\begin{equation}
+    \mathrm{val\ TM}=0.4178,\qquad
+    F_{\mathrm{train}}=0.2367,\qquad
+    F_{\mathrm{hold}}=0.2546,\qquad
+    \mathrm{Gram}=0.4011.
+\end{equation}
+epoch 76 时已经连续 $15$ 个 epoch 没有超过 $5\times10^{-4}$ 的 validation TM 改善，因此触发 early stopping：
+\begin{equation}
+    \mathrm{early\ stop\ epoch}=76,\qquad
+    \mathrm{best\ epoch}=61.
+\end{equation}
+最佳模型保存路径为
+\begin{center}
+    \texttt{/root/autodl-tmp/outputs\_direct\_baselineD\_full/best\_baselineD\_tm\_predictor.pt}
+\end{center}
+
+\section{结果观察}
+
+相比此前 train log 1 中 CNN + attention baseline 的 full run 结果，Baseline D full run 的 best validation TM loss 保持在同一数量级：
+\begin{equation}
+    \mathrm{Baseline\ D\ best\ val\ TM}=0.4178.
+\end{equation}
+但这次 run 的 holdout forward consistency 明显更加合理。best epoch 附近
+\begin{equation}
+    F_{\mathrm{train}}=0.2367,\qquad
+    F_{\mathrm{hold}}=0.2546,\qquad
+    F_{\mathrm{hold}}-F_{\mathrm{train}}=0.0179,
+\end{equation}
+holdout/train forward gap 很小，说明 notebook 中的 holdout forward recomputation 与 stored holdout speckle 已经基本对齐，没有出现 train log 1 中 $F_{\mathrm{hold}}\approx0.72$ 的异常偏大现象。
+
+partial propagation visualization 中，使用预测 TM 进行 holdout probe 传播得到的 per-probe relative errors 为
+\begin{equation}
+    [0.2260,\ 0.2372,\ 0.2875,\ 0.2682,\ 0.3016,\ 0.2538].
+\end{equation}
+同一批 holdout probe 的 stored-vs-recomputed relative errors 为
+\begin{equation}
+    [0.0004,\ 0.0004,\ 0.0004,\ 0.0004,\ 0.0004,\ 0.0004],
+\end{equation}
+说明当前 forward model、probe indexing、normalization 与 HDF5 中 stored holdout speckles 的一致性已经通过验证。
+
+\section{结论}
+
+Baseline D full run 的主要结果可以概括为：
+\begin{itemize}
+    \item patch speckle Transformer + probe Transformer pooling 在 full run 下达到 best validation TM loss $0.4178$;
+    \item 最佳 checkpoint 位于 epoch 61，epoch 76 因 validation TM 无显著改善而 early stop;
+    \item holdout forward consistency 与 train forward consistency 接近，best epoch 的 gap 约为 $0.0179$;
+    \item stored-vs-recomputed holdout speckle error 约为 $4\times10^{-4}$，确认此前 holdout forward 异常主要来自实现或对齐问题，而不是数据本身不可重算。
+\end{itemize}
+
+\end{document}

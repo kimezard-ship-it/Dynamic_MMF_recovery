@@ -1,0 +1,107 @@
+\documentclass[UTF8]{ctexart}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+\title{Primary Objective Baseline B--D 对比分析}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{对比设置}
+
+本节独立比较当前 primary objective 中三个有效 baseline：Baseline B v3、Baseline C 和 Baseline D。三组实验均采用同一数据集与同一 medium run 口径：训练 $20$ 个 epoch，每个状态输入 $64$ 个 train probes，使用 $32$ 个 holdout probes 评估 forward consistency，speckle 尺寸为 $32\times32$，checkpoint 监控指标为 validation TM loss。所有指标均为误差型指标，数值越低越好。
+
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+项目 & Baseline B v3 & Baseline C & Baseline D \\
+\midrule
+notebook
+& \texttt{primary\_direct\_tm\_predictor\_v3.ipynb}
+& \texttt{primary\_direct\_tm\_predictor\_probeTrans.ipynb}
+& \texttt{primary\_direct\_tm\_predictor\_baselineD.ipynb} \\
+per-probe encoder
+& CNN
+& CNN
+& patch speckle Transformer \\
+probe aggregation
+& attention pooling
+& probe Transformer pooling
+& probe Transformer pooling \\
+Transformer setting
+& --
+& probe: 2 layers, 4 heads, dropout 0.1
+& patch: 2 layers, 4 heads; probe: 2 layers, 4 heads \\
+parameters
+& 192,307
+& 449,074
+& 681,506 \\
+decoder
+& coord
+& coord
+& coord \\
+input probes
+& 64
+& 64
+& 64 \\
+speckle size
+& $32\times32$
+& $32\times32$
+& $32\times32$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{Baseline B--D 的同口径结构与训练设置。}
+\end{table}
+
+\section{训练指标对比}
+
+三组实验在 epoch 20 的主要指标如下。Baseline D 在 validation TM、forward consistency 和 Gram matching 三类指标上均取得最优结果。
+
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+模型 & train TM & val TM & $F_{\mathrm{train}}$ & $F_{\mathrm{hold}}$ & Gram \\
+\midrule
+Baseline B v3 & 0.2786 & 0.5687 & 0.3310 & 0.3786 & 0.6103 \\
+Baseline C    & 0.2749 & 0.5706 & 0.3267 & 0.3801 & 0.6050 \\
+Baseline D    & \textbf{0.2415} & \textbf{0.5379} & \textbf{0.3033} & \textbf{0.3473} & \textbf{0.5418} \\
+\bottomrule
+\end{tabular}
+}
+\caption{Baseline B--D 在 medium run、epoch 20 下的指标对比。}
+\end{table}
+
+\section{结果分析}
+
+Baseline C 与 Baseline B v3 的差异只在 probe aggregation：Baseline B v3 使用 attention pooling，Baseline C 使用 probe Transformer pooling。结果显示，Baseline C 没有带来稳定收益。其 validation TM loss 为 $0.5706$，略差于 Baseline B v3 的 $0.5687$；$F_{\mathrm{hold}}$ 为 $0.3801$，也略差于 Baseline B v3 的 $0.3786$。因此，在当前设置下，单独将 attention pooling 替换为 probe Transformer pooling 尚不足以证明有独立收益。
+
+Baseline D 同时替换了 per-probe encoder 和 probe aggregation：每张 speckle 先被切分为 patch tokens，通过 patch speckle Transformer 得到 per-probe feature，再通过 probe Transformer pooling 聚合所有 probes。与 Baseline B v3 相比，Baseline D 的 validation TM loss 从 $0.5687$ 降至 $0.5379$，约下降 $5.4\%$；$F_{\mathrm{hold}}$ 从 $0.3786$ 降至 $0.3473$，约下降 $8.3\%$；Gram error 从 $0.6103$ 降至 $0.5418$，约下降 $11.2\%$。
+
+与 Baseline C 相比，Baseline D 的 validation TM loss 从 $0.5706$ 降至 $0.5379$，约下降 $5.7\%$；$F_{\mathrm{hold}}$ 从 $0.3801$ 降至 $0.3473$，约下降 $8.6\%$；Gram error 从 $0.6050$ 降至 $0.5418$，约下降 $10.4\%$。这表明当前收益更可能来自 patch speckle Transformer encoder 对 speckle 空间结构的建模，而不是单独来自 probe-level Transformer pooling。
+
+\section{结论与下一步}
+
+当前最稳妥的结论是：Baseline B v3 仍然适合作为轻量主 baseline；Baseline C 可作为 aggregation ablation 记录，但不宜作为主线模型；Baseline D 在 medium run 下表现最好，值得继续进行 full run 或更长训练验证。
+
+不过，Baseline D 的参数量为 $681{,}506$，约为 Baseline B v3 的 $3.5$ 倍、Baseline C 的 $1.5$ 倍，训练成本更高。为了进一步明确收益来源，下一步建议补充 D-lite ablation：使用 patch speckle Transformer encoder，但将 aggregation 改回 attention pooling。这样可以区分 Baseline D 的提升主要来自 per-probe encoder，还是来自 patch encoder 与 probe Transformer pooling 的组合。
+
+\end{document}

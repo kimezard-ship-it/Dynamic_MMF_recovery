@@ -1,0 +1,181 @@
+fast_tm 实验结果分析
+====================
+
+来源
+----
+文件：speed_bn/测试.ipynb
+实验段：Fast Tm Wrapper Experiment
+
+本次测试使用 full_shape 配置：
+
+  npoints      = 128
+  n_modes_keep = 512
+  n_probes     = 16
+
+因此结果可以代表正式 512 模式 Tm 计算的核心路径。
+
+
+一、核心结果
+------------
+测试了三种 Tm 生成方式：
+
+1. 原始 pyMMF
+
+   modes.getPropagationMatrix(distance, npola=1, curvature=...)
+
+2. fast_expm
+
+   使用 speed_bn/fast_tm.py 中的 FastTMBuilder。
+   它缓存 B0 和 Gamma_x，避免每个曲率点重复计算坐标 overlap。
+   最后仍然使用 scipy.linalg.expm。
+
+3. fast_eigh
+
+   同样使用缓存后的 B，但用 Hermitian eigendecomposition 构造传播矩阵。
+
+
+二、逐曲率结果
+--------------
+结果如下：
+
+  kappa = 0
+    pyMMF_s           = 0.00822 s
+    fast_expm_s       = 0.00635 s
+    fast_eigh_s       = 0.04972 s
+    fast_expm_relerr  = 0
+    fast_eigh_relerr  = 0
+
+  kappa = 0.4286
+    pyMMF_s           = 14.8477 s
+    fast_expm_s       = 0.2606 s
+    fast_eigh_s       = 0.0779 s
+    fast_expm_relerr  = 5.98e-08
+    fast_eigh_relerr  = 5.99e-08
+
+  kappa = 0.8571
+    pyMMF_s           = 14.0411 s
+    fast_expm_s       = 0.2553 s
+    fast_eigh_s       = 0.0535 s
+    fast_expm_relerr  = 2.39e-07
+    fast_eigh_relerr  = 2.38e-07
+
+  kappa = 1.2857
+    pyMMF_s           = 13.6114 s
+    fast_expm_s       = 0.2522 s
+    fast_eigh_s       = 0.0549 s
+    fast_expm_relerr  = 2.01e-07
+    fast_eigh_relerr  = 2.01e-07
+
+均值：
+
+  pyMMF_s             = 10.6271 s
+  fast_expm_s         = 0.1936 s
+  fast_eigh_s         = 0.0590 s
+  fast_expm_relerr    = 1.25e-07
+  fast_eigh_relerr    = 1.25e-07
+
+
+三、加速比
+----------
+按均值估计：
+
+  fast_expm speedup = 10.6271 / 0.1936 ≈ 54.9x
+  fast_eigh speedup = 10.6271 / 0.0590 ≈ 180.1x
+
+如果只看非零曲率点，结论更强：
+
+  原始 pyMMF       约 13--15 s/state
+  fast_expm        约 0.25--0.26 s/state
+  fast_eigh        约 0.05--0.08 s/state
+
+因此原来的主要瓶颈不是单纯的矩阵指数 expm，而是 pyMMF 每次都重复构造
+Gamma_x/Gamma_y，且使用了巨大的 np.diag(X.flatten()) 中间矩阵。
+
+
+四、误差判断
+------------
+fast_expm 和原始 pyMMF 的相对误差约 1e-7，说明缓存 Gamma 和避免巨大 diag
+没有改变物理计算，只是等价重写。
+
+fast_eigh 和原始 pyMMF 的相对误差也约 1e-7，说明在当前测试曲率范围内，
+Hermitian eigendecomposition 与 expm 的结果高度一致。
+
+unitarity 结果：
+
+  原始 pyMMF ref_unitarity 约 2e-9
+  fast_eigh unitarity      约 3e-15
+
+fast_eigh 的酉性更好。这符合物理预期，因为 B 被显式 Hermitian 化后，
+传播矩阵应更接近酉矩阵。
+
+
+五、对正式生成的影响
+--------------------
+原始 benchmark 中，25k 状态 Tm-only 估计约：
+
+  106--118 小时
+
+如果采用 fast_expm：
+
+  0.1936 s/state * 25000 / 3600 ≈ 1.34 小时
+
+如果采用 fast_eigh：
+
+  0.0590 s/state * 25000 / 3600 ≈ 0.41 小时
+
+这还没有计入 FastTMBuilder 的一次性初始化成本，但该成本只发生一次，
+相对于 25000 状态可以忽略。
+
+对于 tiny 数据：
+
+  fast_expm: 0.1936 * 2000 / 3600 ≈ 0.108 小时 ≈ 6.5 分钟
+  fast_eigh: 0.0590 * 2000 / 3600 ≈ 0.033 小时 ≈ 2.0 分钟
+
+实际总耗时还要加上 speckle 和 HDF5 写入。正式 n_probes=2048 时，
+speckle 会比当前 n_probes=16 明显更重，但 Tm 生成瓶颈已经被大幅消除。
+
+
+六、建议
+--------
+建议把 fast_tm 接入 data_maker.ipynb，但保留开关：
+
+  USE_FAST_TM = True
+  FAST_TM_METHOD = "eigh"  # "expm" or "eigh"
+
+推荐默认：
+
+  USE_FAST_TM = True
+  FAST_TM_METHOD = "eigh"
+
+同时保留原始 pyMMF 路径作为校验 fallback：
+
+  USE_FAST_TM = False
+
+接入前还应补一个覆盖更完整曲率范围的验证：
+
+  - kappa = 0
+  - kappa = 0.1
+  - kappa = 0.5
+  - kappa = 1.0
+  - kappa = 2.0
+  - kappa = 3.0
+
+并检查：
+
+  fast_eigh_relerr < 1e-5
+  unitarity_error  小于原始或不差于原始
+  speckle 输出差异在可接受范围内
+
+
+七、当前结论
+------------
+fast_tm 实验已经证明：
+
+1. pyMMF 当前 curved getPropagationMatrix 存在严重重复计算。
+2. 缓存 Gamma_x 并避免 np.diag(X) 可带来约 55x 加速。
+3. 使用 Hermitian eigendecomposition 可进一步达到约 180x 加速。
+4. 数值误差约 1e-7，当前结果非常理想。
+
+下一步应优先将 FastTMBuilder 接入主数据生成程序，而不是继续先做多进程。
+多进程仍然有价值，但在 fast_tm 后，它会从“救命方案”变成“锦上添花”。
+

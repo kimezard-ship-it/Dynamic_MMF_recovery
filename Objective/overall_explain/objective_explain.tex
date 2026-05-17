@@ -1,0 +1,206 @@
+﻿\documentclass[UTF8]{ctexart}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric}
+
+\title{MMF 传输矩阵预测与级联恢复 Objective 梳理}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{问题背景}
+对于不同弯曲状态或位置状态下的多模光纤（MMF），其模式空间传输矩阵会发生变化。记第 $s$ 个状态下的传输矩阵为
+\begin{equation}
+    \bm{T}_s \in \mathbb{C}^{N_m \times N_m}, \qquad N_m=512 .
+\end{equation}
+模式矩阵记为
+\begin{equation}
+    \bm{M} \in \mathbb{C}^{N_p \times N_m},
+\end{equation}
+其中 $N_p$ 对应空间采样网格。给定输入场在模式空间中的系数 $\bm{a}$，输出复场为
+\begin{equation}
+    \bm{E}_{\mathrm{out}} = \bm{M}\bm{T}_s\bm{a}.
+\end{equation}
+实验或仿真中通常只能观测输出强度或幅度：
+\begin{equation}
+    \bm{I}_{\mathrm{out}} = |\bm{E}_{\mathrm{out}}|^2,
+    \qquad
+    \bm{Y}_{\mathrm{out}} = |\bm{E}_{\mathrm{out}}| .
+\end{equation}
+由于输出复场相位丢失，仅凭强度直接数学求逆恢复输入通常是不适定、非线性且可能多解的。因此，本项目将任务拆成传输矩阵预测与级联输入恢复两个层级。
+
+\section{核心 Objective：状态相关传输矩阵预测}
+设一组固定已知探测输入为
+\begin{equation}
+    \bm{A}_{\mathrm{probe}} = [\bm{a}_1,\bm{a}_2,\dots,\bm{a}_K]
+    \in \mathbb{C}^{N_m \times K} .
+\end{equation}
+对于状态 $s$，对应的探测输出幅度为
+\begin{equation}
+    \bm{Y}^{s}_{\mathrm{probe} }
+    = \left|\bm{M}\bm{T}_s\bm{A}_{\mathrm{probe}}\right| .
+\end{equation}
+网络的首要目标是从有限个探测散斑幅度中预测或生成当前状态的传输矩阵：
+\begin{equation}
+    \widehat{\bm{T}}_s = F_{\theta}\!\left(\bm{Y}^{s}_{\mathrm{probe}}\right).
+\end{equation}
+其中 $F_{\theta}$ 可以是 CNN、预训练 CNN、Transformer 或其他结构。该部分是本文的 primary objective。
+
+\subsection{传输矩阵监督损失}
+由于 $\bm{T}_s$ 为复数矩阵，可将实部和虚部分开监督：
+\begin{equation}
+    \mathcal{L}_{T}
+    = \left\|\operatorname{Re}(\widehat{\bm{T}}_s)-\operatorname{Re}(\bm{T}_s)\right\|_2^2
+    + \left\|\operatorname{Im}(\widehat{\bm{T}}_s)-\operatorname{Im}(\bm{T}_s)\right\|_2^2 .
+\end{equation}
+
+\subsection{探测散斑一致性损失}
+仅比较矩阵元素不一定完全反映物理输出质量，因此加入 forward consistency：
+\begin{equation}
+    \widehat{\bm{Y}}^{s}_{\mathrm{probe}}
+    = \left|\bm{M}\widehat{\bm{T}}_s\bm{A}_{\mathrm{probe}}\right|,
+\end{equation}
+\begin{equation}
+    \mathcal{L}_{\mathrm{probe}}
+    = \left\|\widehat{\bm{Y}}^{s}_{\mathrm{probe}}-
+    \bm{Y}^{s}_{\mathrm{probe}}\right\|_2^2 .
+\end{equation}
+因此，Tm 预测阶段可采用
+\begin{equation}
+    \mathcal{L}_{\mathrm{TmPred}}
+    = \lambda_T \mathcal{L}_{T}
+    + \lambda_P \mathcal{L}_{\mathrm{probe}} .
+\end{equation}
+
+\section{下游 Objective：强度观测下的输入恢复}
+对于未知输入 $\bm{x}$，观测到的输出强度或幅度为
+\begin{equation}
+    \bm{Y}^{s}_{\mathrm{unknown}}
+    = \left|\bm{M}\bm{T}_s\bm{x}\right| .
+\end{equation}
+由于相位丢失，不能简单使用 $\bm{T}_s^{-1}$ 做线性反演。更合理的做法是引入第二个网络，用预测到的 $\widehat{\bm{T}}_s$ 作为状态条件进行输入恢复：
+\begin{equation}
+    \widehat{\bm{x}}
+    = G_{\phi}\!\left(\bm{Y}^{s}_{\mathrm{unknown}},\widehat{\bm{T}}_s\right).
+\end{equation}
+若输入为二值相位或二值图案，可使用 BCE、MSE、像素准确率或相关系数作为恢复指标：
+\begin{equation}
+    \mathcal{L}_{x}
+    = \ell\left(\widehat{\bm{x}},\bm{x}\right).
+\end{equation}
+同时可加入未知输入的 forward consistency：
+\begin{equation}
+    \widehat{\bm{Y}}^{s}_{\mathrm{unknown}}
+    = \left|\bm{M}\widehat{\bm{T}}_s\widehat{\bm{x}}\right|,
+\end{equation}
+\begin{equation}
+    \mathcal{L}_{\mathrm{unknown}}
+    = \left\|\widehat{\bm{Y}}^{s}_{\mathrm{unknown}}-
+    \bm{Y}^{s}_{\mathrm{unknown}}\right\|_2^2 .
+\end{equation}
+
+\section{级联系统 Objective}
+完整级联系统为
+\begin{equation}
+    \bm{Y}^{s}_{\mathrm{probe}}
+    \xrightarrow{F_{\theta}}
+    \widehat{\bm{T}}_s,
+    \qquad
+    \left(\bm{Y}^{s}_{\mathrm{unknown}},\widehat{\bm{T}}_s\right)
+    \xrightarrow{G_{\phi}}
+    \widehat{\bm{x}} .
+\end{equation}
+联合训练或微调时，可使用
+\begin{equation}
+    \mathcal{L}_{\mathrm{total}}
+    = \lambda_T \mathcal{L}_{T}
+    + \lambda_P \mathcal{L}_{\mathrm{probe}}
+    + \lambda_x \mathcal{L}_{x}
+    + \lambda_U \mathcal{L}_{\mathrm{unknown}} .
+\end{equation}
+其中本项目的主目标仍是预测状态相关的 $\bm{T}_s$，输入恢复用于验证预测出的传输矩阵是否具有实际可用性。
+
+\section{推荐训练流程}
+\begin{enumerate}
+    \item \textbf{Tm 预测预训练：} 使用真实 $\bm{T}_s$ 监督训练 $F_{\theta}$，输入为固定 probe 的输出散斑幅度，输出为 $\widehat{\bm{T}}_s$。
+    \item \textbf{恢复网络训练：} 先使用真实 $\bm{T}_s$ 训练 $G_{\phi}$，验证在状态矩阵已知时，强度到输入恢复是否可学习。
+    \item \textbf{级联微调：} 用 $F_{\theta}$ 输出的 $\widehat{\bm{T}}_s$ 替代真实 $\bm{T}_s$，联合优化 $F_{\theta}$ 与 $G_{\phi}$。
+\end{enumerate}
+
+\section{流程图}
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=1.35cm and 1.55cm,
+    block/.style={draw, rounded corners, align=center, minimum width=3.2cm, minimum height=1.05cm},
+    data/.style={draw, trapezium, trapezium left angle=70, trapezium right angle=110, align=center, minimum width=3.0cm, minimum height=1.0cm},
+    loss/.style={draw, ellipse, align=center, minimum width=2.6cm, minimum height=0.9cm},
+    arrow/.style={-{Latex[length=2.5mm]}, thick}
+]
+
+\node[data] (state) {MMF 状态 $s$\\曲率/位置/形变};
+\node[data, below=of state] (probein) {固定已知 probe\\$\bm{A}_{\mathrm{probe}}$};
+\node[block, right=of probein] (fiberprobe) {真实前向传播\\$|\bm{M}\bm{T}_s\bm{A}_{\mathrm{probe}}|$};
+\node[data, right=of fiberprobe] (probespeckle) {probe 输出散斑\\$\bm{Y}^{s}_{\mathrm{probe}}$};
+\node[block, right=of probespeckle] (fpred) {Tm Predictor\\$F_{\theta}$};
+\node[data, right=of fpred] (that) {预测传输矩阵\\$\widehat{\bm{T}}_s$};
+
+\node[data, below=2.1cm of probein] (unknownin) {未知输入\\$\bm{x}$};
+\node[block, right=of unknownin] (fiberunk) {真实前向传播\\$|\bm{M}\bm{T}_s\bm{x}|$};
+\node[data, right=of fiberunk] (unkspeckle) {未知输出强度/幅度\\$\bm{Y}^{s}_{\mathrm{unknown}}$};
+\node[block, right=of unkspeckle] (grec) {Recovery Network\\$G_{\phi}$};
+\node[data, right=of grec] (xhat) {恢复输入\\$\widehat{\bm{x}}$};
+
+\node[data, above=0.9cm of that] (ttrue) {真实标签\\$\bm{T}_s$};
+\node[loss, below=0.9cm of that] (lt) {$\mathcal{L}_{T}$\\矩阵监督};
+\node[loss, below=0.9cm of xhat] (lx) {$\mathcal{L}_{x}$\\恢复监督};
+\node[loss, above=0.9cm of fpred] (lp) {$\mathcal{L}_{\mathrm{probe}}$\\散斑一致性};
+\node[loss, above=0.9cm of grec] (lu) {$\mathcal{L}_{\mathrm{unknown}}$\\前向一致性};
+
+\draw[arrow] (state) -- (fiberprobe);
+\draw[arrow] (probein) -- (fiberprobe);
+\draw[arrow] (fiberprobe) -- (probespeckle);
+\draw[arrow] (probespeckle) -- (fpred);
+\draw[arrow] (fpred) -- (that);
+\draw[arrow] (ttrue) -- (lt);
+\draw[arrow] (that) -- (lt);
+\draw[arrow] (that) -- (grec);
+\draw[arrow] (state) -- (fiberunk);
+\draw[arrow] (unknownin) -- (fiberunk);
+\draw[arrow] (fiberunk) -- (unkspeckle);
+\draw[arrow] (unkspeckle) -- (grec);
+\draw[arrow] (grec) -- (xhat);
+\draw[arrow] (unknownin) -- (lx);
+\draw[arrow] (xhat) -- (lx);
+\draw[arrow] (that) -- (lp);
+\draw[arrow] (probespeckle) -- (lp);
+\draw[arrow] (that) -- (lu);
+\draw[arrow] (xhat) -- (lu);
+\draw[arrow] (unkspeckle) -- (lu);
+
+\end{tikzpicture}%
+}
+\caption{从 probe 散斑预测状态相关传输矩阵，并级联恢复未知输入的整体 objective。}
+\label{fig:mmf_objective_pipeline}
+\end{figure}
+
+\section{实验对比口径}
+后续比较 ``预训练 + CNN'' 与 ``Transformer'' 时，应固定以下变量：
+\begin{itemize}
+    \item 相同的训练、验证、测试状态划分；
+    \item 相同的固定 probe 输入集合 $\bm{A}_{\mathrm{probe}}$；
+    \item 相同的 held-out 未知输入集合；
+    \item 相同的 $\mathcal{L}_{T}$、$\mathcal{L}_{\mathrm{probe}}$ 与输入恢复评价指标。
+\end{itemize}
+最终结论应同时报告 Tm 预测误差、probe forward consistency，以及级联恢复准确率。其中 Tm 预测是主任务，输入恢复是下游验证。
+
+\end{document}
+
+
+
+
